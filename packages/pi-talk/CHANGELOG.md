@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+### Minor Changes
+
+- ebea1e5: Display live dictation in the editor and vary cursor height
+  and color with microphone volume.
+
 ## 0.1.2
 
 ### Patch Changes

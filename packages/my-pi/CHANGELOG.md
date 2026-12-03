@@ -1,5 +1,12 @@
 # my-pi
 
+## 0.9.1
+
+### Patch Changes
+
+- Updated dependencies [ebea1e5]
+  - @spences10/pi-talk@0.2.0
+
 ## 0.9.0
 
 ### Minor Changes
