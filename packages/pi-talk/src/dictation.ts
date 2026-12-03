@@ -83,8 +83,6 @@ export class Dictation {
 		this.transcript = new LiveTranscript(this.ctx.ui);
 		this.pendingAudio = [];
 		this.finishing = false;
-		let next_meter_update = 0;
-		let last_level = 0;
 
 		const socket = new WebSocket(DEEPGRAM_URL, ['token', apiKey]);
 		this.socket = socket;
@@ -110,15 +108,7 @@ export class Dictation {
 		recorder.stderr?.resume();
 		recorder.stdout?.on('data', (chunk: Buffer) => {
 			if (this.socket !== socket || this.finishing) return;
-			const now = performance.now();
-
-			if (now >= next_meter_update) {
-				next_meter_update = now + 80;
-				const level = mic_level(chunk);
-
-				if (level !== last_level) this.meter?.update(level);
-				last_level = level;
-			}
+			this.meter?.update(mic_level(chunk));
 
 			const audio = new Uint8Array(chunk.byteLength);
 			audio.set(chunk);

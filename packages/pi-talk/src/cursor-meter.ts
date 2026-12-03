@@ -105,15 +105,32 @@ export function start_cursor_meter(ui: ExtensionContext['ui']) {
 		};
 	});
 
+	let peak: number | undefined;
+	let displayed = 0;
+
+	// Keep the loudest chunk in each frame so short syllables aren't lost.
+	const timer = setInterval(() => {
+		const level = peak;
+		peak = undefined;
+
+		if (level === undefined || level === displayed) return;
+
+		displayed = level;
+		let color: 'dim' | 'accent' | 'warning' = 'dim';
+
+		if (level >= 6) color = 'warning';
+		else if (level >= 2) color = 'accent';
+		bar = ui.theme.fg(color, '▁▂▃▄▅▆▇█'.charAt(level));
+		refresh?.();
+	}, 30);
+
 	return {
 		update(level: number) {
-			let color: 'dim' | 'accent' | 'warning' = 'dim';
-
-			if (level >= 6) color = 'warning';
-			else if (level >= 2) color = 'accent';
-			bar = ui.theme.fg(color, '▁▂▃▄▅▆▇█'.charAt(level));
-			refresh?.();
+			peak = Math.max(peak ?? 0, level);
 		},
-		stop: () => ui.setWidget('talk-cursor', undefined),
+		stop() {
+			clearInterval(timer);
+			ui.setWidget('talk-cursor', undefined);
+		},
 	};
 }

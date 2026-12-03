@@ -12,6 +12,7 @@ vi.mock('node:child_process', async (import_original) => ({
 }));
 
 afterEach(() => {
+	vi.useRealTimers();
 	vi.unstubAllGlobals();
 	vi.clearAllMocks();
 });
@@ -83,11 +84,13 @@ describe('Dictation', () => {
 		expect(editor.getText()).toBe('Confirmed.');
 	});
 
-	it('draws the microphone level at the editor cursor only while capturing', () => {
+	it('shows the loudest chunk each frame and restores the cursor on stop', () => {
+		vi.useFakeTimers();
+
 		const { dictation, recorder, ctx, ui, editor } =
 			setup_dictation();
 
-		const { tui } = make_tui();
+		const { tui, request_render } = make_tui();
 		tui.addChild(editor);
 		editor.focused = true;
 		editor.setText('hello');
@@ -109,12 +112,24 @@ describe('Dictation', () => {
 		expect(editor.render(40).join('')).toContain(
 			'hello' + ctx.ui.theme.fg('dim', '▁'),
 		);
+		recorder.stdout.emit('data', Buffer.alloc(2));
+		vi.advanceTimersByTime(10);
 		recorder.stdout.emit('data', Buffer.from([255, 127]));
+		recorder.stdout.emit('data', Buffer.alloc(2));
+		expect(request_render).not.toHaveBeenCalled();
+		vi.advanceTimersByTime(20);
+		expect(request_render).toHaveBeenCalledTimes(1);
 		expect(editor.render(40).join('')).toContain(
 			'hello' + ctx.ui.theme.fg('warning', '█'),
 		);
+		recorder.stdout.emit('data', Buffer.alloc(2));
+		vi.advanceTimersByTime(30);
+		expect(editor.render(40).join('')).toContain(
+			'hello' + ctx.ui.theme.fg('dim', '▁'),
+		);
 		expect(editor.getText()).toBe('hello');
 		dictation.stop();
+		expect(vi.getTimerCount()).toBe(0);
 		expect(editor.render(40)).toEqual(normal);
 	});
 
