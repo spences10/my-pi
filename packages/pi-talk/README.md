@@ -11,9 +11,9 @@
 
 <!-- package-readme:header:end -->
 
-Opt-in hold-to-talk dictation for Pi. Hold Space to record, then
-release it to transcribe into the active editor. A quick Space tap
-remains a normal space.
+Opt-in hold-to-talk dictation for Pi. Hold Space to see words appear
+in the active editor as you speak. Release Space to finish. A quick
+Space tap remains a normal space.
 
 Talk is off by default. It does not intercept Space until you enable
 it through `/talk setup` or `/talk on`.
@@ -42,9 +42,8 @@ Set up Talk inside Pi:
 ```
 
 The setup flow explains where the key is stored, then opens a masked
-input. After setup, hold Space to dictate and release it to
-transcribe. The transcript stays in the editor for review and is never
-submitted automatically.
+input. After setup, hold Space to dictate. The transcript stays in the
+editor for review and is never submitted automatically.
 
 ## Commands
 
@@ -85,9 +84,14 @@ An environment key does not enable Talk automatically; run `/talk on`.
   further repeats are consumed while recording.
 - A held Space starts mono 16-bit, 16 kHz capture through `pw-record`.
 - Audio streams to Deepgram's live `nova-3` API.
-- Releasing Space finalizes the stream and inserts final transcript
-  text at the end of the current editor contents. Typing, edits, and
-  deletions made while waiting are preserved.
+- While recording, the input cursor becomes a volume bar: low and dim
+  for quiet sounds, taller and brighter as you speak. Releasing Space
+  restores the normal cursor while `talk: transcribing` is shown.
+- Speech appears at the end of the draft. Deepgram revises the current
+  phrase in place until it is confirmed. If you change or delete the
+  preview yourself, Talk leaves your edit alone.
+- Releasing Space stops capture and lets Deepgram finish the last
+  phrase.
 - Talk stops its recorder and socket when disabled or when the session
   shuts down.
 - Audio and transcripts are not written to disk.
@@ -117,7 +121,7 @@ pi -e ./packages/pi-talk
 ## Using from a custom harness
 
 ```ts
-import talk from '@spences10/pi-talk';
+import talk from "@spences10/pi-talk";
 
 // Pass talk as an ExtensionFactory to your Pi runtime.
 ```

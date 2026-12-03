@@ -1,4 +1,9 @@
+import {
+	CURSOR_MARKER,
+	type Component,
+} from '@earendil-works/pi-tui';
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
+import { make_tui } from '../../../tools/test-terminal.js';
 import { FakeSocket, setup_dictation } from '../test/helpers.js';
 
 vi.mock('node:child_process', async (import_original) => ({
@@ -30,6 +35,88 @@ describe('Dictation', () => {
 			);
 		},
 	);
+
+	it('revises live words in place and commits each segment once', () => {
+		const { dictation, editor } = setup_dictation();
+		editor.setText('Draft:');
+		dictation.start();
+		const socket = FakeSocket.instances[0];
+		socket.result('right');
+		expect(editor.getText()).toBe('Draft: right');
+		socket.result('write this');
+		expect(editor.getText()).toBe('Draft: write this');
+		socket.result('Write this.', true);
+		socket.result('next');
+		editor.setText(editor.getText() + ' (note)');
+		dictation.stop();
+		socket.finish('Next sentence.');
+		expect(editor.getText()).toBe(
+			'Draft: Write this. Next sentence. (note)',
+		);
+	});
+
+	it.each(['my correction', ''])(
+		'keeps manual edits to a live phrase: %j',
+		(edit) => {
+			const { dictation, editor } = setup_dictation();
+			dictation.start();
+			const socket = FakeSocket.instances[0];
+			socket.result('partial');
+			editor.setText(edit);
+			socket.result('partial phrase');
+			socket.result('Partial phrase.', true);
+			expect(editor.getText()).toBe(edit);
+			socket.finish('More.');
+			expect(editor.getText()).toBe(
+				[edit, 'More.'].filter(Boolean).join(' '),
+			);
+		},
+	);
+
+	it('clears only unconfirmed words when cancelled', () => {
+		const { dictation, editor } = setup_dictation();
+		dictation.start();
+		const socket = FakeSocket.instances[0];
+		socket.result('Confirmed.', true);
+		socket.result('partial');
+		dictation.cancel();
+		expect(editor.getText()).toBe('Confirmed.');
+	});
+
+	it('draws the microphone level at the editor cursor only while capturing', () => {
+		const { dictation, recorder, ctx, ui, editor } =
+			setup_dictation();
+
+		const { tui } = make_tui();
+		tui.addChild(editor);
+		editor.focused = true;
+		editor.setText('hello');
+		let widget: (Component & { dispose?(): void }) | undefined;
+		ctx.ui.setWidget = (_key, content) => {
+			widget?.dispose?.();
+
+			if (content && !Array.isArray(content))
+				widget = content(tui, ctx.ui.theme);
+		};
+
+		const normal = editor.render(40);
+		expect(normal.join('')).toContain(CURSOR_MARKER);
+		dictation.start();
+		expect(ui.setStatus).toHaveBeenLastCalledWith(
+			'talk',
+			'talk: listening',
+		);
+		expect(editor.render(40).join('')).toContain(
+			'hello' + ctx.ui.theme.fg('dim', '▁'),
+		);
+		recorder.stdout.emit('data', Buffer.from([255, 127]));
+		expect(editor.render(40).join('')).toContain(
+			'hello' + ctx.ui.theme.fg('warning', '█'),
+		);
+		expect(editor.getText()).toBe('hello');
+		dictation.stop();
+		expect(editor.render(40)).toEqual(normal);
+	});
 
 	it('leaves text untouched when there is no transcript', () => {
 		const { dictation, editor, ui } = setup_dictation();

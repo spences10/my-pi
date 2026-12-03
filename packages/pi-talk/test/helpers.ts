@@ -1,11 +1,11 @@
-import { make_context } from '../../../tools/test-sdk.js';
 import type { TerminalInputHandler } from '@earendil-works/pi-coding-agent';
 import { Editor, type EditorTheme } from '@earendil-works/pi-tui';
 import { ChildProcess, spawn } from 'node:child_process';
 import { PassThrough } from 'node:stream';
 import { vi } from 'vite-plus/test';
-import { Dictation } from '../src/dictation.js';
+import { make_context } from '../../../tools/test-sdk.js';
 import { make_tui } from '../../../tools/test-terminal.js';
+import { Dictation } from '../src/dictation.js';
 
 export function create_editor() {
 	const identity = (text: string) => text;
@@ -46,13 +46,17 @@ export class FakeSocket {
 		this.onopen?.();
 	}
 
-	finish(text: string) {
+	result(text: string, final = false) {
 		this.onmessage?.({
 			data: JSON.stringify({
-				is_final: true,
+				is_final: final,
 				channel: { alternatives: [{ transcript: text }] },
 			}),
 		});
+	}
+
+	finish(text: string) {
+		this.result(text, true);
 		this.readyState = 3;
 		this.onclose?.();
 	}
