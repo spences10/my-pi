@@ -93,6 +93,8 @@ export class Dictation {
 			'pw-record',
 			[
 				'--raw',
+				'--latency',
+				'20ms',
 				'--rate',
 				'16000',
 				'--channels',
