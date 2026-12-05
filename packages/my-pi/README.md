@@ -24,6 +24,7 @@ pnpx --allow-build=@google/genai --allow-build=protobufjs my-pi@latest
 
 | Key                   | Package                                                                                                         |
 | --------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `tab-title`           | Built-in terminal tab indicator: slowly cycles `◔ ◑ ◕` while working, `○` when idle                             |
 | `startup-screen`      | Built-in My-Pi splash                                                                                           |
 | `filter-output`       | [`pi-redact`](https://github.com/spences10/my-pi/tree/main/packages/pi-redact#readme)                           |
 | `confirm-destructive` | [`pi-confirm-destructive`](https://github.com/spences10/my-pi/tree/main/packages/pi-confirm-destructive#readme) |

@@ -38,6 +38,12 @@ export const EXTENSIONS: readonly MyPiExtension[] = [
 		description: 'Colourful themed header with the model and project',
 		load: async () => (await import('./startup-screen.js')).default,
 	},
+	{
+		key: 'tab-title',
+		label: 'Tab activity indicator',
+		description: 'Cycling dot while working, hollow circle when idle',
+		load: async () => (await import('./tab-title.js')).default,
+	},
 	// user_bash stops at the first result: confirmation must run before
 	// redaction supplies its local shell operations.
 	{
