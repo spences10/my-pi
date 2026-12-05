@@ -61,13 +61,11 @@ export function resolve_observability_token(
 
 		return existing;
 	} catch (error) {
-		if (
-			!(
-				error instanceof Error &&
-				'code' in error &&
-				error.code === 'ENOENT'
-			)
-		)
+		if (!(
+			error instanceof Error &&
+			'code' in error &&
+			error.code === 'ENOENT'
+		))
 			throw error;
 	}
 
@@ -83,13 +81,11 @@ export function resolve_observability_token(
 
 		return generated;
 	} catch (error) {
-		if (
-			!(
-				error instanceof Error &&
-				'code' in error &&
-				error.code === 'EEXIST'
-			)
-		)
+		if (!(
+			error instanceof Error &&
+			'code' in error &&
+			error.code === 'EEXIST'
+		))
 			throw error;
 		const existing = readFileSync(path, 'utf8').trim();
 
