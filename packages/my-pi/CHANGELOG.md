@@ -1,5 +1,12 @@
 # my-pi
 
+## 0.10.0
+
+### Minor Changes
+
+- fffc735: Tab titles cycle through shaded circles while working and
+  show a hollow circle when idle.
+
 ## 0.9.1
 
 ### Patch Changes
