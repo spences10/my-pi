@@ -1,5 +1,14 @@
 # my-pi
 
+## 0.10.1
+
+### Patch Changes
+
+- Updated dependencies [2c37f84]
+  - @spences10/pi-redact@0.1.1
+  - @spences10/pi-context@0.3.3
+  - @spences10/pi-workers@0.3.3
+
 ## 0.10.0
 
 ### Minor Changes

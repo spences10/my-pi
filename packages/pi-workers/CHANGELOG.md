@@ -1,5 +1,12 @@
 # @spences10/pi-workers
 
+## 0.3.3
+
+### Patch Changes
+
+- Updated dependencies [2c37f84]
+  - @spences10/pi-redact@0.1.1
+
 ## 0.3.2
 
 ### Patch Changes
