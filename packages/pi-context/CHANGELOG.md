@@ -1,5 +1,12 @@
 # @spences10/pi-context
 
+## 0.3.4
+
+### Patch Changes
+
+- Updated dependencies [ec34ded]
+  - @spences10/pi-redact@0.1.2
+
 ## 0.3.3
 
 ### Patch Changes
