@@ -1,4 +1,10 @@
-import type { ExtensionAPI } from '@earendil-works/pi-coding-agent';
+// Static, not `await import()`: Pi maps host packages only for imports its extension
+// loader processes, and a dynamic import resolves from this package's own node_modules,
+// where Pi is a peer and is not installed (issue #711).
+import {
+	createLocalBashOperations,
+	type ExtensionAPI,
+} from '@earendil-works/pi-coding-agent';
 import * as v from 'valibot';
 import {
 	create_output_filter,
@@ -60,10 +66,7 @@ export default function filter_output(pi: ExtensionAPI) {
 
 		return messages && { messages };
 	});
-	pi.on('user_bash', async () => {
-		const { createLocalBashOperations } =
-			await import('@earendil-works/pi-coding-agent');
-
+	pi.on('user_bash', () => {
 		return {
 			operations: redacting_bash_operations(
 				createLocalBashOperations({
