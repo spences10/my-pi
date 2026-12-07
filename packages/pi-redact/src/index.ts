@@ -5,6 +5,7 @@ import {
 	create_redactor,
 	redact_entries,
 	redact_message,
+	redact_request,
 	redacting_bash_operations,
 } from './output.js';
 
@@ -51,16 +52,14 @@ export default function filter_output(pi: ExtensionAPI) {
 	pi.on('message_end', (event) => ({
 		message: redact_message(event.message, redactor.text),
 	}));
-	pi.on('context', (event) => ({
-		messages: event.messages.map((message) =>
-			redact_message(message, redactor.text, true),
-		),
-	}));
-	pi.on('context_with_system', (event) => ({
-		messages: event.messages.map((message) =>
-			redact_message(message, redactor.text, true),
-		),
-	}));
+	// Only `context_with_system`: when a `context` handler returns a list whose
+	// messages differ by identity, Pi folds every system message into one leading
+	// message, so a later `tool_search` load rewrites the cached prompt prefix.
+	pi.on('context_with_system', (event) => {
+		const messages = redact_request(event.messages, redactor.text);
+
+		return messages && { messages };
+	});
 	pi.on('user_bash', async () => {
 		const { createLocalBashOperations } =
 			await import('@earendil-works/pi-coding-agent');

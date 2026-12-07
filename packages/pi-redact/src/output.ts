@@ -321,6 +321,40 @@ export function redact_message(
 	}
 }
 
+/**
+ * Redact a request copy of the conversation. Messages with nothing to redact keep
+ * their original object, and the result is `undefined` when no message changed.
+ */
+export function redact_request(
+	messages: AgentMessage[],
+	redact: TextRedactor,
+): AgentMessage[] | undefined {
+	let changed = false;
+	let any_changed = false;
+
+	const tracking: TextRedactor = (text, options) => {
+		const masked = redact(text, options);
+
+		if (masked !== text) changed = true;
+
+		return masked;
+	};
+
+	const result = messages.map((message) => {
+		changed = false;
+
+		const redacted = redact_message(message, tracking, true);
+
+		if (!changed) return message;
+
+		any_changed = true;
+
+		return redacted;
+	});
+
+	return any_changed ? result : undefined;
+}
+
 export function redact_text_blocks<T extends string | ContentBlock[]>(
 	content: T,
 	redact: TextRedactor,

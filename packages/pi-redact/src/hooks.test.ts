@@ -1,6 +1,7 @@
 import type {
 	ContextEvent,
 	ContextEventResult,
+	ContextWithSystemEvent,
 	ExtensionHandler,
 	MessageEndEvent,
 	MessageEndEventResult,
@@ -84,8 +85,8 @@ function capture_redaction() {
 				...event,
 			}),
 		context: (messages: ContextEvent['messages']) =>
-			invoke<ContextEvent, ContextEventResult>({
-				type: 'context',
+			invoke<ContextWithSystemEvent, ContextEventResult>({
+				type: 'context_with_system',
 				messages,
 			}),
 		message: (message: MessageEndEvent['message']) =>
@@ -98,6 +99,7 @@ function capture_redaction() {
 		shutdown: () =>
 			invoke({ type: 'session_shutdown', reason: 'quit' }),
 		start: () => invoke({ type: 'session_start' }),
+		handlers: () => [...hooks.keys()],
 		async stats() {
 			const notify = vi.fn();
 			await commands.mock.calls
@@ -180,15 +182,11 @@ describe('redaction hooks', () => {
 			timestamp: 1,
 		};
 
-		expect((await redact.context([message]))?.messages).toEqual([
-			message,
-		]);
+		expect(await redact.context([message])).toBeUndefined();
 		redact.pi.events.emit('pi-redact:register-secrets', {
 			values: [opaque, 123],
 		});
-		expect((await redact.context([message]))?.messages).toEqual([
-			message,
-		]);
+		expect(await redact.context([message])).toBeUndefined();
 		redact.pi.events.emit('pi-redact:register-secrets', {
 			values: ['', opaque],
 		});
@@ -200,16 +198,12 @@ describe('redaction hooks', () => {
 		const first = await redact.stats();
 		await redact.context(structuredClone([message]));
 		expect(await redact.stats()).toEqual(first);
-		expect((await other.context([message]))?.messages).toEqual([
-			message,
-		]);
+		expect(await other.context([message])).toBeUndefined();
 		await redact.shutdown();
 		redact.pi.events.emit('pi-redact:register-secrets', {
 			values: [opaque],
 		});
-		expect((await redact.context([message]))?.messages).toEqual([
-			message,
-		]);
+		expect(await redact.context([message])).toBeUndefined();
 		await redact.start();
 		redact.pi.events.emit('pi-redact:register-secrets', {
 			values: [opaque],
@@ -217,6 +211,56 @@ describe('redaction hooks', () => {
 		expect(
 			JSON.stringify(await redact.context([message])),
 		).not.toContain(opaque);
+	});
+
+	it('redacts request copies without a context handler, keeping clean messages by identity', async () => {
+		const redact = capture_redaction();
+		// A `context` handler that returns changed messages makes Pi fold every system
+		// message into one leading message, which breaks the cached prefix (issue #716).
+		expect(redact.handlers()).not.toContain('context');
+
+		const system: ContextEvent['messages'][number] = {
+			role: 'system',
+			content: 'base prompt',
+			toolsAdded: [],
+			timestamp: 0,
+		};
+
+		const loaded: ContextEvent['messages'][number] = {
+			role: 'system',
+			content: '',
+			toolsAdded: [],
+			timestamp: 2,
+		};
+
+		const clean: ContextEvent['messages'][number] = {
+			role: 'user',
+			content: 'hello',
+			timestamp: 1,
+		};
+
+		const secret: ContextEvent['messages'][number] = {
+			role: 'user',
+			content: token,
+			timestamp: 3,
+		};
+
+		expect(
+			await redact.context([system, clean, loaded]),
+		).toBeUndefined();
+
+		const messages = (
+			await redact.context([system, clean, loaded, secret])
+		)?.messages;
+
+		expect(messages?.slice(0, 3)).toEqual([system, clean, loaded]);
+		messages
+			?.slice(0, 3)
+			.forEach((message, index) =>
+				expect(message).toBe([system, clean, loaded][index]),
+			);
+		expect(messages?.[3]).not.toBe(secret);
+		expect(JSON.stringify(messages?.[3])).not.toContain(token);
 	});
 
 	it('masks finalized user/custom text but does not alter executable tool arguments or metadata', async () => {
