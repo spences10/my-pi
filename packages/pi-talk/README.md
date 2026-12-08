@@ -48,11 +48,12 @@ editor for review and is never submitted automatically.
 ## Commands
 
 ```text
-/talk setup   Store a Deepgram key and enable Talk
-/talk on      Enable Talk with the stored or environment key
-/talk off     Disable Talk without deleting the stored key
-/talk forget  Disable Talk and delete the stored key
-/talk status  Show state, key source, and the next action
+/talk setup         Store a Deepgram key and enable Talk
+/talk on            Enable Talk with the stored or environment key
+/talk off           Disable Talk without deleting the stored key
+/talk lang <code>   Set the Deepgram language (e.g. multi, es, en) or default
+/talk forget        Disable Talk and delete the stored key
+/talk status        Show state, key source, language, and the next action
 ```
 
 Talk has three user-visible states:
@@ -73,6 +74,9 @@ session history. Talk notifications and errors never include the key.
 
 You can use `DEEPGRAM_API_KEY` or `DEEPGRAM` instead of storing a key.
 An environment key does not enable Talk automatically; run `/talk on`.
+You can also override the dictation language with `DEEPGRAM_LANGUAGE`
+or `/talk lang <code>` (e.g., `multi` for Nova-3 multilingual
+code-switching, `es`, `fr`, or `default` for English).
 
 ## Runtime behavior
 

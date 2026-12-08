@@ -19,6 +19,7 @@ const secrets_file_schema = v.looseObject({
 const talk_secrets_schema = v.object({
 	enabled: v.fallback(v.boolean(), false),
 	deepgramApiKey: v.fallback(v.optional(v.string()), undefined),
+	language: v.fallback(v.optional(v.string()), undefined),
 });
 
 type SecretsFile = v.InferOutput<typeof secrets_file_schema>;
@@ -44,14 +45,15 @@ export function read_talk_secrets(
 		return {
 			enabled: talk.enabled,
 			apiKey: talk.deepgramApiKey,
+			language: talk.language,
 		};
 	} catch {
-		return { enabled: false, apiKey: undefined };
+		return { enabled: false, apiKey: undefined, language: undefined };
 	}
 }
 
 export function write_talk_secrets(
-	value: { enabled: boolean; apiKey?: string },
+	value: { enabled: boolean; apiKey?: string; language?: string },
 	path = join(getAgentDir(), SECRETS_FILE),
 ): void {
 	let secrets = empty_secrets();
@@ -72,9 +74,15 @@ export function write_talk_secrets(
 	}
 
 	secrets.version = 1;
-	secrets.packages['pi-talk'] = value.apiKey
-		? { enabled: value.enabled, deepgramApiKey: value.apiKey }
-		: { enabled: value.enabled };
+	const entry: {
+		enabled: boolean;
+		deepgramApiKey?: string;
+		language?: string;
+	} = { enabled: value.enabled };
+
+	if (value.apiKey) entry.deepgramApiKey = value.apiKey;
+	if (value.language) entry.language = value.language;
+	secrets.packages['pi-talk'] = entry;
 	mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
 	const temporary = `${path}.${process.pid}.tmp`;
 	writeFileSync(temporary, `${JSON.stringify(secrets, null, 2)}\n`, {

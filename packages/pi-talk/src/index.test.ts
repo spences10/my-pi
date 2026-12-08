@@ -141,4 +141,28 @@ describe('Talk integration', () => {
 		).toHaveBeenCalledOnce();
 		shutdown();
 	});
+
+	it('configures the Deepgram language via /talk lang and preserves it across /talk off', async () => {
+		vi.useFakeTimers();
+
+		const { command, start_hold, ui, shutdown } = setup_extension();
+
+		await command('lang multi');
+		expect(ui.notify).toHaveBeenLastCalledWith(
+			'Talk language set to multi.',
+			'info',
+		);
+
+		await command('off');
+		await command('on');
+		start_hold();
+		expect(FakeSocket.instances[0].url).toContain('language=multi');
+
+		await command('lang default');
+		expect(ui.notify).toHaveBeenLastCalledWith(
+			'Talk language set to en (default).',
+			'info',
+		);
+		shutdown();
+	});
 });
