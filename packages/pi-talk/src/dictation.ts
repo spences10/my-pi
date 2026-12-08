@@ -33,8 +33,20 @@ const deepgram_message_schema = v.pipe(
 	}),
 );
 
-const DEEPGRAM_URL =
-	'wss://api.deepgram.com/v1/listen?model=nova-3&encoding=linear16&sample_rate=16000&channels=1&smart_format=true&interim_results=true';
+export function build_deepgram_url(language?: string): string {
+	const params = new URLSearchParams({
+		model: 'nova-3',
+		encoding: 'linear16',
+		sample_rate: '16000',
+		channels: '1',
+		smart_format: 'true',
+		interim_results: 'true',
+	});
+
+	if (language) params.set('language', language);
+
+	return `wss://api.deepgram.com/v1/listen?${params.toString()}`;
+}
 
 // Map mono s16 PCM to eight bar heights over a useful speech range.
 function mic_level(chunk: Buffer): number {
@@ -61,6 +73,8 @@ export class Dictation {
 	constructor(
 		private readonly ctx: ExtensionContext,
 		private readonly get_api_key: () => string | undefined,
+		private readonly get_language: () => string | undefined = () =>
+			undefined,
 	) {}
 
 	get active(): boolean {
@@ -84,7 +98,10 @@ export class Dictation {
 		this.pendingAudio = [];
 		this.finishing = false;
 
-		const socket = new WebSocket(DEEPGRAM_URL, ['token', apiKey]);
+		const socket = new WebSocket(
+			build_deepgram_url(this.get_language()),
+			['token', apiKey],
+		);
 		this.socket = socket;
 		this.meter = start_cursor_meter(this.ctx.ui);
 		this.ctx.ui.setStatus('talk', 'talk: listening');
