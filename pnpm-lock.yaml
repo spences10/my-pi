@@ -356,8 +356,8 @@ importers:
         specifier: 'catalog:'
         version: 1.16.0
       '@oxlint/plugins':
-        specifier: 1.96.0
-        version: 1.96.0
+        specifier: 1.97.0
+        version: 1.97.0
       '@resvg/resvg-js':
         specifier: 'catalog:'
         version: 2.6.2
@@ -2628,6 +2628,10 @@ packages:
 
   '@oxlint/plugins@1.96.0':
     resolution: {integrity: sha512-BeFxs0TMVwJgHRbGGRsnTqgCgs3nst0VcCirPJAlxxezvJekrL321ZIpyQ5TwP3QomZtYzeL494gys/kmeM1ZQ==}
+    engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
+
+  '@oxlint/plugins@1.97.0':
+    resolution: {integrity: sha512-8gNwgIg89/v9asupdwKOOapwDbDBDsLO9h9YYGCbg7oUe6UECENHST/4r92L5kwOOR+y853P2SI190gWru4K4g==}
     engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
 
   '@playwright/test@1.65.2':
@@ -6335,6 +6339,8 @@ snapshots:
     optional: true
 
   '@oxlint/plugins@1.96.0': {}
+
+  '@oxlint/plugins@1.97.0': {}
 
   '@playwright/test@1.65.2':
     dependencies:
