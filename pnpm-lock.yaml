@@ -209,7 +209,7 @@ catalogs:
       version: 3.12.4
     '@lucide/svelte':
       specifier: ^1.61.0
-      version: 1.88.0
+      version: 1.89.0
     '@napi-rs/image':
       specifier: ^1.16.0
       version: 1.16.0
@@ -842,7 +842,7 @@ importers:
         version: 5.3.1
       '@lucide/svelte':
         specifier: 'catalog:'
-        version: 1.88.0(svelte@5.60.2)
+        version: 1.89.0(svelte@5.60.2)
       '@sveltejs/vite-plugin-svelte':
         specifier: 'catalog:'
         version: 7.3.3(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.0))(svelte@5.60.2)
@@ -2278,8 +2278,8 @@ packages:
   '@layerstack/utils@2.0.0-next.20':
     resolution: {integrity: sha512-/r2ufC9yNrUsT9/txwo8pUKnboQT8PiDaERMOhAcFU6GmmpGfd2kYT/s4JLCfbI4DMnoRzEalN6mfSdfvFAu0A==}
 
-  '@lucide/svelte@1.88.0':
-    resolution: {integrity: sha512-Qk8ryAov44f/WUUc1JHHdglzq13xzlI9yeqbsxCsOQ2Q3w5JrjXLLbI24CI9RLoLIIOhaG9T51sC0rc2AZUQOg==}
+  '@lucide/svelte@1.89.0':
+    resolution: {integrity: sha512-O1343lq1/N/Iwi8z43ceUpa/7ZatvZYJf7EZNfCgQKlQ4pDXjpsDnEScpQDkDT8zFWCGdCYu+sET1503f/5nAw==}
     peerDependencies:
       svelte: ^5
 
@@ -6150,7 +6150,7 @@ snapshots:
       d3-time: 3.1.0
       d3-time-format: 4.1.0
 
-  '@lucide/svelte@1.88.0(svelte@5.60.2)':
+  '@lucide/svelte@1.89.0(svelte@5.60.2)':
     dependencies:
       svelte: 5.60.2
 
