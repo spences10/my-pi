@@ -168,6 +168,7 @@ export function make_keybindings(definitions = TUI_KEYBINDINGS) {
 		new TuiKeybindingsManager(definitions),
 		{
 			reload: vi.fn(),
+			getLoadError: () => undefined,
 			getEffectiveConfig: () => keybindings.getResolvedBindings(),
 		},
 	);
