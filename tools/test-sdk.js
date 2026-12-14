@@ -287,6 +287,8 @@ export function make_api(overrides = {}) {
 		getMcpServers: vi.fn(() => []),
 		registerVirtualModel: vi.fn(),
 		unregisterVirtualModel: vi.fn(),
+		registerPendingNamespace: vi.fn(),
+		getPendingNamespaces: vi.fn(() => []),
 		events: createEventBus(),
 		...overrides,
 	};
