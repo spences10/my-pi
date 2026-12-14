@@ -637,18 +637,28 @@ describe('distinctive token formats and credentials', () => {
 	});
 
 	it.each(['redis://:', 'postgresql://reader:', 'https://user:'])(
-		'masks credentials including empty users: %s',
+		'masks credentials including empty users, keeping the scheme: %s',
 		(prefix) => {
 			const value = ['synthetic', '-url-value!'].join('');
 			const input = `${prefix}${value}@db.example.invalid/app`;
 			const result = redact_text(input);
 			expect(result.count).toBe(1);
 			expect(result.redacted).toBe(
-				'[REDACTED:Connection String with Password]db.example.invalid/app',
+				`${prefix.split('//')[0]}//[REDACTED:Connection String with Password]@db.example.invalid/app`,
 			);
 			expect_stable(input);
 		},
 	);
+
+	it('keeps the scheme, user and host around a masked url credential', () => {
+		const input = 'origin\thttps://x-access-token:synthetic-url-value!@git.example.invalid/org/repo.git';
+		const result = redact_text(input);
+		expect(result.count).toBe(1);
+		expect(result.redacted).toBe(
+			'origin\thttps://[REDACTED:Connection String with Password]@git.example.invalid/org/repo.git',
+		);
+		expect_stable(input);
+	});
 
 	it('requires a label or registration for indistinct Kagi-shaped values', () => {
 		const dotted = `${'component'.repeat(7)}.${'property'.repeat(8)}`;

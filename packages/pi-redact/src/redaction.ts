@@ -121,8 +121,11 @@ const secret_patterns: SecretPattern[] = [
 	},
 	{
 		name: 'Connection String with Password',
+		// `d` is required: value_group is read from match.indices, so without it
+		// the capture is ignored and the whole `scheme://[REDACTED:Connection String with Password]@` disappears.
 		pattern:
-			/(?<![A-Za-z0-9+.-])[a-z][a-z0-9+.-]*:\/\/[^:\s/?#@]*:[^@\s/?#]+@/gi,
+			/(?<![A-Za-z0-9+.-])[a-z][a-z0-9+.-]*:\/\/([^:\s/?#@]*:[^@\s/?#]+)@/dgi,
+		value_group: 1,
 	},
 	{
 		name: 'Generic Secret Phrase',
