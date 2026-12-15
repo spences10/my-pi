@@ -4,6 +4,7 @@ import {
 } from '@earendil-works/pi-tui';
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 import { make_tui } from '../../../tools/test-terminal.js';
+import { build_deepgram_url } from './dictation.js';
 import { FakeSocket, setup_dictation } from '../test/helpers.js';
 
 vi.mock('node:child_process', async (import_original) => ({
@@ -174,5 +175,11 @@ describe('Dictation', () => {
 		expect(oldSocket.send).not.toHaveBeenCalled();
 		FakeSocket.instances[1].finish('current words');
 		expect(editor.getText()).toBe('current words');
+	});
+
+	it('builds the Deepgram URL with an optional language parameter', () => {
+		expect(build_deepgram_url()).not.toContain('language=');
+		expect(build_deepgram_url('multi')).toContain('language=multi');
+		expect(build_deepgram_url('es')).toContain('language=es');
 	});
 });

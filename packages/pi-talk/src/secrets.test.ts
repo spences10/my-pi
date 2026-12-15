@@ -23,19 +23,24 @@ describe('Talk secrets', () => {
 		expect(read_talk_secrets(path)).toEqual({
 			enabled: false,
 			apiKey: undefined,
+			language: undefined,
 		});
 	});
 
-	it('stores the key with private permissions and can forget it', () => {
+	it('stores the key and language with private permissions and can forget them', () => {
 		const path = join(
 			mkdtempSync(join(tmpdir(), 'pi-talk-')),
 			'secrets.json',
 		);
 
-		write_talk_secrets({ enabled: true, apiKey: 'secret' }, path);
+		write_talk_secrets(
+			{ enabled: true, apiKey: 'secret', language: 'multi' },
+			path,
+		);
 		expect(read_talk_secrets(path)).toEqual({
 			enabled: true,
 			apiKey: 'secret',
+			language: 'multi',
 		});
 		expect(statSync(path).mode & 0o777).toBe(0o600);
 		forget_talk_secrets(path);
@@ -45,15 +50,27 @@ describe('Talk secrets', () => {
 	it.each([
 		{
 			stored: { enabled: true, deepgramApiKey: 123 },
-			expected: { enabled: true, apiKey: undefined },
+			expected: {
+				enabled: true,
+				apiKey: undefined,
+				language: undefined,
+			},
 		},
 		{
 			stored: { enabled: 'true', deepgramApiKey: 'secret' },
-			expected: { enabled: false, apiKey: 'secret' },
+			expected: {
+				enabled: false,
+				apiKey: 'secret',
+				language: undefined,
+			},
 		},
 		{
 			stored: null,
-			expected: { enabled: false, apiKey: undefined },
+			expected: {
+				enabled: false,
+				apiKey: undefined,
+				language: undefined,
+			},
 		},
 	])(
 		'handles invalid stored fields: $stored',

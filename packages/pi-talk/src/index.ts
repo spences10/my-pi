@@ -81,6 +81,12 @@ export default function talk(pi: ExtensionAPI): void {
 		);
 	}
 
+	function current_language(): string | undefined {
+		return (
+			process.env.DEEPGRAM_LANGUAGE ?? read_talk_secrets().language
+		);
+	}
+
 	function deactivate(): void {
 		unsubscribe?.();
 		unsubscribe = undefined;
@@ -94,7 +100,7 @@ export default function talk(pi: ExtensionAPI): void {
 	function activate(ctx: ExtensionContext): void {
 		deactivate();
 		context = ctx;
-		dictation = new Dictation(ctx, current_api_key);
+		dictation = new Dictation(ctx, current_api_key, current_language);
 		hold = new HoldSpace({
 			on_start: () => {
 				if (dictation?.active) return false;
@@ -119,10 +125,14 @@ export default function talk(pi: ExtensionAPI): void {
 	});
 
 	pi.registerCommand('talk', {
-		description: 'Set up, enable, disable, or forget Talk',
+		description:
+			'Set up, enable, disable, configure language, or forget Talk',
 		handler: async (args, ctx) => {
 			if (ctx.mode !== 'tui') return;
-			const action = args.trim().toLowerCase() || 'status';
+			const [rawAction = 'status', ...rest] = args
+				.trim()
+				.split(/\s+/);
+			const action = rawAction.toLowerCase();
 
 			if (action === 'setup') {
 				const proceed = await ctx.ui.confirm(
@@ -140,7 +150,11 @@ export default function talk(pi: ExtensionAPI): void {
 				}
 
 				enabled = true;
-				write_talk_secrets({ enabled, apiKey });
+				write_talk_secrets({
+					enabled,
+					apiKey,
+					language: read_talk_secrets().language,
+				});
 				activate(ctx);
 				ctx.ui.notify(
 					'Talk is ready. Hold Space to dictate.',
@@ -161,9 +175,11 @@ export default function talk(pi: ExtensionAPI): void {
 				}
 
 				enabled = true;
+				const saved = read_talk_secrets();
 				write_talk_secrets({
 					enabled,
-					apiKey: read_talk_secrets().apiKey,
+					apiKey: saved.apiKey,
+					language: saved.language,
 				});
 				activate(ctx);
 				ctx.ui.notify('Talk is on.', 'info');
@@ -173,14 +189,45 @@ export default function talk(pi: ExtensionAPI): void {
 
 			if (action === 'off') {
 				enabled = false;
+				const saved = read_talk_secrets();
 				write_talk_secrets({
 					enabled,
-					apiKey: read_talk_secrets().apiKey,
+					apiKey: saved.apiKey,
+					language: saved.language,
 				});
 				deactivate();
 				context = ctx;
 				ctx.ui.notify(
 					'Talk is off. Your saved key was kept.',
+					'info',
+				);
+
+				return;
+			}
+
+			if (action === 'lang' || action === 'language') {
+				const code = rest[0]?.trim();
+
+				if (!code) {
+					const lang = current_language() ?? 'en (default)';
+					ctx.ui.notify(
+						`Talk language: ${lang}\nUse /talk lang <code> (e.g. multi, es, en, fr) or /talk lang default.`,
+						'info',
+					);
+
+					return;
+				}
+
+				const nextLang =
+					code.toLowerCase() === 'default' ? undefined : code;
+				const saved = read_talk_secrets();
+				write_talk_secrets({
+					enabled: saved.enabled,
+					apiKey: saved.apiKey,
+					language: nextLang,
+				});
+				ctx.ui.notify(
+					`Talk language set to ${nextLang ?? 'en (default)'}.`,
 					'info',
 				);
 
@@ -225,8 +272,9 @@ export default function talk(pi: ExtensionAPI): void {
 					next = enabled ? 'Hold Space to dictate.' : 'Run /talk on.';
 				}
 
+				const lang = current_language() ?? 'en (default)';
 				ctx.ui.notify(
-					`Talk\nState: ${state}\nKey: ${source ?? 'none'}\nNext: ${next}`,
+					`Talk\nState: ${state}\nKey: ${source ?? 'none'}\nLanguage: ${lang}\nNext: ${next}`,
 					'info',
 				);
 
@@ -234,7 +282,7 @@ export default function talk(pi: ExtensionAPI): void {
 			}
 
 			ctx.ui.notify(
-				'Use /talk setup, /talk on, /talk off, /talk forget, or /talk status.',
+				'Use /talk setup, /talk on, /talk off, /talk lang <code>, /talk forget, or /talk status.',
 				'warning',
 			);
 		},

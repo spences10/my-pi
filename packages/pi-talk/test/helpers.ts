@@ -27,6 +27,7 @@ export function create_editor() {
 export class FakeSocket {
 	static OPEN = 1;
 	static instances: FakeSocket[] = [];
+	url?: string;
 	readyState = 0;
 	onopen?: () => void;
 	onmessage?: (event: { data: string }) => void;
@@ -37,7 +38,8 @@ export class FakeSocket {
 		this.readyState = 3;
 	});
 
-	constructor() {
+	constructor(url?: string) {
+		this.url = url;
 		FakeSocket.instances.push(this);
 	}
 
