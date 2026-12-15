@@ -83,6 +83,29 @@ describe('literal fields', () => {
 		expect_stable(result.redacted);
 	});
 
+	it('names the credential type a sensitive field holds', () => {
+		const jwt = [
+			'eyJhbGciOiJIUzM4NCJ9',
+			'eyJkZXB0TmFtZSI6InN5bnRoZXRpYyJ9',
+			'c2lnbmF0dXJlMTIzNDU2',
+		].join('.');
+		const aws = ['AKIA', 'IOSFODNN7EXAMPLE'].join('');
+
+		// Sensitive field names used to force the generic label, so the same
+		// value was reported differently depending on the key it sat under.
+		expect(redact_text(JSON.stringify({ token: jwt })).redacted).toBe(
+			JSON.stringify({ token: '[REDACTED:JWT]' }),
+		);
+		expect(redact_text(`api_key = "${aws}"`).redacted).toBe(
+			'api_key = "[REDACTED:AWS Access Key]"',
+		);
+
+		// A neutral field name was already labelled by the value pattern.
+		expect(redact_text(JSON.stringify({ description: jwt })).redacted).toBe(
+			JSON.stringify({ description: '[REDACTED:JWT]' }),
+		);
+	});
+
 	it('preserves field names, quotes, comments and unrelated fields', () => {
 		const value = ['synthetic', 'field-value!'].join('-');
 		const input = `auth_token = "${value}"\ncursor_secret = '${value}' # comment\nexport SERVICE_PASSWORD=${value}\nport=9090\n{"client_secret": "${value}", "refresh_token": "${value}", "name": "normal"}`;
