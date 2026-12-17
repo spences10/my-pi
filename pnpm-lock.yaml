@@ -269,7 +269,7 @@ catalogs:
       version: 2.1.1
     layerchart:
       specifier: ^2.7.0
-      version: 2.16.0
+      version: 2.17.0
     phosphor-svelte:
       specifier: ^3.1.0
       version: 3.1.1
@@ -875,7 +875,7 @@ importers:
         version: 2.1.1
       layerchart:
         specifier: 'catalog:'
-        version: 2.16.0(svelte@5.61.0)
+        version: 2.17.0(svelte@5.61.0)
       svelte:
         specifier: 'catalog:'
         version: 5.61.0
@@ -4116,8 +4116,8 @@ packages:
   launch-editor@2.14.2:
     resolution: {integrity: sha512-NHJEb30MGBCkmZXLZwz25t37QR4aY03ZzPYUJXOJaOa92uWwExI9SBQUuIznBYc1xkD7cJNGX7oc3Nl3sq2kQQ==}
 
-  layerchart@2.16.0:
-    resolution: {integrity: sha512-yMQrqWaZsvtoQzObgk6wCOsv6Me6zLF6xDcp/gCot01vdQ+oCkhJlS8X7A4Cy4EqjDY1tuJO1YA9ndluLIjNGw==}
+  layerchart@2.17.0:
+    resolution: {integrity: sha512-Ee/6HougrG4FV5oaDkpHnH3zmv927XDF9jJmssVmfT32avoF6O+wYtV5GKDP9aaBnL29ZEnkhFsJrJyG16EKvQ==}
     peerDependencies:
       svelte: ^5.57.0
 
@@ -7873,7 +7873,7 @@ snapshots:
       picocolors: 1.1.1
       shell-quote: 1.10.0
 
-  layerchart@2.16.0(svelte@5.61.0):
+  layerchart@2.17.0(svelte@5.61.0):
     dependencies:
       '@dagrejs/dagre': 2.0.4
       '@layerstack/svelte-actions': 1.0.1-next.21
