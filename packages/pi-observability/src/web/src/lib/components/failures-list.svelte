@@ -44,9 +44,9 @@
 					<Badge variant="outline">model call</Badge>
 				{/if}
 				{#if failure.exit_code != null}
-					<Badge variant="outline" class="tabular-nums"
-						>exit {failure.exit_code}</Badge
-					>
+					<Badge variant="outline" class="tabular-nums">
+						exit {failure.exit_code}
+					</Badge>
 				{/if}
 				<span class="text-xs text-muted-foreground">
 					{session_title(failure)} · {repo_name({

@@ -20,9 +20,9 @@
 			<Table.Head class="text-right">Duration</Table.Head>
 			<Table.Head class="text-right">Model time</Table.Head>
 			<Table.Head class="text-right">Tools</Table.Head>
-			<Table.Head class="hidden text-right md:table-cell"
-				>Tokens</Table.Head
-			>
+			<Table.Head class="hidden text-right md:table-cell">
+				Tokens
+			</Table.Head>
 			<Table.Head class="text-right">Cost</Table.Head>
 			<Table.Head>Ended with</Table.Head>
 		</Table.Row>
@@ -30,30 +30,30 @@
 	<Table.Body>
 		{#each turns as turn, index (turn.start_seq)}
 			<Table.Row>
-				<Table.Cell class="text-muted-foreground tabular-nums"
-					>{index + 1}</Table.Cell
-				>
-				<Table.Cell class="tabular-nums"
-					>{clock(turn.start_ts)}</Table.Cell
-				>
-				<Table.Cell class="text-right tabular-nums"
-					>{duration(turn.duration_ms)}</Table.Cell
-				>
-				<Table.Cell class="text-right tabular-nums"
-					>{duration(turn.provider_ms)}</Table.Cell
-				>
+				<Table.Cell class="text-muted-foreground tabular-nums">
+					{index + 1}
+				</Table.Cell>
+				<Table.Cell class="tabular-nums">
+					{clock(turn.start_ts)}
+				</Table.Cell>
+				<Table.Cell class="text-right tabular-nums">
+					{duration(turn.duration_ms)}
+				</Table.Cell>
+				<Table.Cell class="text-right tabular-nums">
+					{duration(turn.provider_ms)}
+				</Table.Cell>
 				<Table.Cell class="text-right tabular-nums">
 					{#if turn.tool_calls === 0}
 						<span class="text-muted-foreground">—</span>
 					{:else}
 						{turn.tool_calls}
-						<span class="text-muted-foreground"
-							>· {duration(turn.tool_ms)}</span
-						>
+						<span class="text-muted-foreground">
+							· {duration(turn.tool_ms)}
+						</span>
 						{#if turn.tool_errors > 0}
-							<span class="text-destructive"
-								>· {turn.tool_errors} failed</span
-							>
+							<span class="text-destructive">
+								· {turn.tool_errors} failed
+							</span>
 						{/if}
 					{/if}
 				</Table.Cell>
@@ -64,9 +64,9 @@
 						(turn.input_tokens ?? 0) + (turn.output_tokens ?? 0),
 					)}
 				</Table.Cell>
-				<Table.Cell class="text-right tabular-nums"
-					>{money(turn.cost_usd)}</Table.Cell
-				>
+				<Table.Cell class="text-right tabular-nums">
+					{money(turn.cost_usd)}
+				</Table.Cell>
 				<Table.Cell>
 					{#if turn.interrupted}
 						<Badge

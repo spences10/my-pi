@@ -50,9 +50,9 @@
 	});
 </script>
 
-<svelte:head
-	><title>{titles[route.name]} · π observability</title></svelte:head
->
+<svelte:head>
+	<title>{titles[route.name]} · π observability</title>
+</svelte:head>
 <svelte:window onpopstate={router.sync} />
 <svelte:document onclick={router.handle_click} />
 
@@ -61,9 +61,9 @@
 		<Empty.Root class="min-h-svh">
 			<Empty.Header>
 				<Empty.Media variant="icon"><KeyRoundIcon /></Empty.Media>
-				<Empty.Title
-					>Open the link from <code>/observability</code></Empty.Title
-				>
+				<Empty.Title>
+					Open the link from <code>/observability</code>
+				</Empty.Title>
 				<Empty.Description>
 					This page needs the access token in the link that Pi prints.
 					Run

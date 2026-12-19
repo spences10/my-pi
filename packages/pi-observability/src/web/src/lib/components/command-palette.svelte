@@ -285,8 +285,8 @@
 							<span class="truncate">
 								{type_label(event.type)}
 								<span class="text-muted-foreground">
-									· {short_id(event.session_id)}</span
-								>
+									· {short_id(event.session_id)}
+								</span>
 							</span>
 							<span
 								class="truncate font-mono text-xs text-muted-foreground"

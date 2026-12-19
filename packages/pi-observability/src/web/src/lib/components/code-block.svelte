@@ -27,9 +27,9 @@
 >
 	{#if label}
 		<div class="flex items-center gap-2 border-b py-1 pr-1 pl-3">
-			<span class="mr-auto text-xs font-medium text-muted-foreground"
-				>{label}</span
-			>
+			<span class="mr-auto text-xs font-medium text-muted-foreground">
+				{label}
+			</span>
 			<CopyButton value={code} label="Copy {label.toLowerCase()}" />
 		</div>
 	{/if}

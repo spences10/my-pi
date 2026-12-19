@@ -91,11 +91,12 @@
 					: undefined}
 				onclick={() => open_event(event)}
 			>
-				<Table.Cell class="text-muted-foreground tabular-nums"
-					>{event.seq}</Table.Cell
-				>
-				<Table.Cell class="tabular-nums">{clock(event.ts)}</Table.Cell
-				>
+				<Table.Cell class="text-muted-foreground tabular-nums">
+					{event.seq}
+				</Table.Cell>
+				<Table.Cell class="tabular-nums">
+					{clock(event.ts)}
+				</Table.Cell>
 				<Table.Cell>
 					<button
 						type="button"
@@ -108,15 +109,16 @@
 						{type_label(event.type)}
 					</button>
 					{#if event_has_error(event)}
-						<span class="ml-1 text-xs font-medium text-destructive"
-							>error</span
-						>
+						<span class="ml-1 text-xs font-medium text-destructive">
+							error
+						</span>
 					{/if}
 				</Table.Cell>
 				<Table.Cell
 					class="max-w-0 truncate font-mono text-xs text-muted-foreground"
-					>{event_summary(event)}</Table.Cell
 				>
+					{event_summary(event)}
+				</Table.Cell>
 			</Table.Row>
 		{:else}
 			<Table.Row>

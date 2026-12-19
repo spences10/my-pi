@@ -95,9 +95,9 @@
 		<Card.Root>
 			<Card.Header>
 				<Card.Title>Slowest tools</Card.Title>
-				<Card.Description
-					>95th percentile duration, top 12</Card.Description
-				>
+				<Card.Description>
+					95th percentile duration, top 12
+				</Card.Description>
 			</Card.Header>
 			<Card.Content>
 				<ToolLatencyChart tools={rows} limit={12} />
@@ -107,8 +107,9 @@
 		<Card.Root class="pb-0">
 			<Card.Header>
 				<Card.Title>All tools</Card.Title>
-				<Card.Description>Sorted by total time spent</Card.Description
-				>
+				<Card.Description>
+					Sorted by total time spent
+				</Card.Description>
 			</Card.Header>
 			<Card.Content class="px-0">
 				<ToolsTable tools={rows} />

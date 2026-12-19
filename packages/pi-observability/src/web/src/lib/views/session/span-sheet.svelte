@@ -118,8 +118,9 @@
 	>
 		{#if span}
 			<Sheet.Header class="border-b">
-				<Sheet.Description>{kind_labels[span.kind]}</Sheet.Description
-				>
+				<Sheet.Description>
+					{kind_labels[span.kind]}
+				</Sheet.Description>
 				<Sheet.Title class="flex flex-wrap items-center gap-2">
 					<span class="break-all">
 						{span.kind === 'tool' ? tool_label(span.name) : span.name}
@@ -223,13 +224,13 @@
 										<ChevronRightIcon
 											class="size-3.5 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-90"
 										/>
-										<span class="text-muted-foreground tabular-nums"
-											>#{event.seq}</span
-										>
+										<span class="text-muted-foreground tabular-nums">
+											#{event.seq}
+										</span>
 										{type_label(event.type)}
 										<span class="text-muted-foreground">
-											· {clock(event.ts)}</span
-										>
+											· {clock(event.ts)}
+										</span>
 									</Collapsible.Trigger>
 									<Collapsible.Content forceMount>
 										{#snippet child({ props, open })}

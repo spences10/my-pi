@@ -44,8 +44,9 @@
 				{#if turn.role === 'read'}
 					<figure>
 						<figcaption>
-							read <b>{turn.path}</b
-							>{#if turn.range}:{turn.range}{/if}
+							read <b>
+								{turn.path}
+							</b>{#if turn.range}:{turn.range}{/if}
 						</figcaption>
 						{@html turn.html}
 						{#if turn.lines_below}
@@ -63,9 +64,9 @@
 							<span aria-hidden="true">$</span>
 							{@html turn.command_html}
 							{#if turn.exit_code !== undefined}
-								<i class:failed={turn.exit_code !== 0}
-									>exit {turn.exit_code}</i
-								>
+								<i class:failed={turn.exit_code !== 0}>
+									exit {turn.exit_code}
+								</i>
 							{/if}
 						</figcaption>
 						{#if turn.output}

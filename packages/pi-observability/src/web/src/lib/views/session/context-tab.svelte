@@ -69,9 +69,9 @@
 		{#each facts as [label, value] (label)}
 			<dt class="text-muted-foreground">{label}</dt>
 			<dd class="flex min-w-0 items-start gap-1">
-				<span class="font-mono text-xs leading-6 break-all"
-					>{value}</span
-				>
+				<span class="font-mono text-xs leading-6 break-all">
+					{value}
+				</span>
 				<CopyButton {value} label="Copy {label.toLowerCase()}" />
 			</dd>
 		{/each}
@@ -88,8 +88,9 @@
 				{label}
 				<span
 					class="ml-auto text-xs font-normal text-muted-foreground"
-					>{text.length.toLocaleString()} characters</span
 				>
+					{text.length.toLocaleString()} characters
+				</span>
 			</Collapsible.Trigger>
 			<Collapsible.Content forceMount>
 				{#snippet child({ props, open })}

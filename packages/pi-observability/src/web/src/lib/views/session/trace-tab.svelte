@@ -161,19 +161,15 @@
 			<span
 				class="mr-2 hidden items-center gap-3 text-xs text-muted-foreground sm:flex"
 			>
-				<span class="flex items-center gap-1.5"
-					><span class="size-2.5 rounded-sm bg-chart-1"
-					></span>Model</span
-				>
-				<span class="flex items-center gap-1.5"
-					><span class="size-2.5 rounded-sm bg-chart-2"
-					></span>Tool</span
-				>
-				<span class="flex items-center gap-1.5"
-					><CircleAlertIcon
-						class="size-3.5 text-destructive"
-					/>Failed</span
-				>
+				<span class="flex items-center gap-1.5">
+					<span class="size-2.5 rounded-sm bg-chart-1"></span>Model
+				</span>
+				<span class="flex items-center gap-1.5">
+					<span class="size-2.5 rounded-sm bg-chart-2"></span>Tool
+				</span>
+				<span class="flex items-center gap-1.5">
+					<CircleAlertIcon class="size-3.5 text-destructive" />Failed
+				</span>
 			</span>
 			<Button
 				variant="outline"
@@ -221,9 +217,9 @@
 					<ChevronRightIcon
 						class="size-4 shrink-0 transition-transform group-data-[state=open]:rotate-90"
 					/>
-					<span class="min-w-0 flex-1 truncate text-sm font-medium"
-						>{run.name}</span
-					>
+					<span class="min-w-0 flex-1 truncate text-sm font-medium">
+						{run.name}
+					</span>
 					{#if run_failures > 0}
 						<Badge variant="destructive">{run_failures} failed</Badge>
 					{/if}

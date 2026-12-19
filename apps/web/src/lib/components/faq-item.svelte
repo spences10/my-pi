@@ -33,8 +33,10 @@
 	>
 		{question}<i
 			class="text-[1.1rem] text-magenta not-italic transition-[rotate] duration-180 ease-[ease] group-open:rotate-45"
-			aria-hidden="true">+</i
+			aria-hidden="true"
 		>
+			+
+		</i>
 	</summary>
 	{#if !hydrated || expanded}
 		<p

@@ -84,9 +84,9 @@
 		<Empty.Root class="min-h-[50vh]">
 			<Empty.Header>
 				<Empty.Media variant="icon"><ActivityIcon /></Empty.Media>
-				<Empty.Title
-					>No activity in {range.label.toLowerCase()}</Empty.Title
-				>
+				<Empty.Title>
+					No activity in {range.label.toLowerCase()}
+				</Empty.Title>
 				<Empty.Description>
 					Start a Pi session, or choose a longer time range.
 				</Empty.Description>
@@ -141,9 +141,9 @@
 			<Card.Root>
 				<Card.Header>
 					<Card.Title>Cost per day</Card.Title>
-					<Card.Description
-						>Model spend, from Pi's usage accounting</Card.Description
-					>
+					<Card.Description>
+						Model spend, from Pi's usage accounting
+					</Card.Description>
 				</Card.Header>
 				<Card.Content>
 					<DailyBars
@@ -159,9 +159,9 @@
 			<Card.Root>
 				<Card.Header>
 					<Card.Title>Turns per day</Card.Title>
-					<Card.Description
-						>One turn is one model response and its tool calls</Card.Description
-					>
+					<Card.Description>
+						One turn is one model response and its tool calls
+					</Card.Description>
 				</Card.Header>
 				<Card.Content>
 					<DailyBars
@@ -182,14 +182,17 @@
 			<Card.Root>
 				<Card.Header>
 					<Card.Title>Slowest tools</Card.Title>
-					<Card.Description>95th percentile duration</Card.Description
-					>
+					<Card.Description>
+						95th percentile duration
+					</Card.Description>
 					<Card.Action>
 						<Button
 							variant="ghost"
 							size="sm"
-							href={href({ name: 'tools' })}>All tools</Button
+							href={href({ name: 'tools' })}
 						>
+							All tools
+						</Button>
 					</Card.Action>
 				</Card.Header>
 				<Card.Content>
@@ -202,15 +205,17 @@
 			<Card.Root>
 				<Card.Header>
 					<Card.Title>Recent sessions</Card.Title>
-					<Card.Description
-						>Most recently active in {range.label.toLowerCase()}</Card.Description
-					>
+					<Card.Description>
+						Most recently active in {range.label.toLowerCase()}
+					</Card.Description>
 					<Card.Action>
 						<Button
 							variant="ghost"
 							size="sm"
-							href={href({ name: 'sessions' })}>All sessions</Button
+							href={href({ name: 'sessions' })}
 						>
+							All sessions
+						</Button>
 					</Card.Action>
 				</Card.Header>
 				<Card.Content class="px-0">
