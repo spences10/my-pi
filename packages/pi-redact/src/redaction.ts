@@ -514,6 +514,15 @@ function find_secret_field_spans(text: string): RedactionSpan[] {
 			label = 'AWS Secret Key';
 
 		if (is_kagi_key(name, value)) label = 'Kagi API Key';
+
+		// A field holding a recognisable credential should say which kind it is,
+		// instead of reporting every sensitive-named field as a generic password.
+		if (label === 'Generic Password Field')
+			for (const { name: pattern_name, pattern } of secret_patterns)
+				if (value.match(pattern)) {
+					label = pattern_name;
+					break;
+				}
 		spans.push({ start, end: start + value.length, label });
 	};
 
