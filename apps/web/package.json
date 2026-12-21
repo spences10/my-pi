@@ -27,6 +27,7 @@
 		"@playwright/test": "catalog:",
 		"@sveltejs/adapter-cloudflare": "catalog:",
 		"@sveltejs/kit": "catalog:",
+		"@sveltejs/ts-content-mapper": "catalog:",
 		"@sveltejs/vite-plugin-svelte": "catalog:",
 		"@tailwindcss/vite": "catalog:",
 		"@twinkleplop/bash": "catalog:",

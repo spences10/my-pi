@@ -13,6 +13,7 @@
 		"moduleResolution": "bundler",
 		"types": ["$app/types"]
 	},
+	"contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
 	"include": ["src", "*"],
 	"exclude": [
 		"src/service-worker",
