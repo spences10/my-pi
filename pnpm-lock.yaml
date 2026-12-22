@@ -335,9 +335,9 @@ catalogs:
 overrides:
   vite@*: npm:@voidzero-dev/vite-plus-core@8.4.4000
   vitest@*: 5.1.2
-  '@stryker-mutator/core@10.1.1>typescript': ^6.0.3
+  '@stryker-mutator/core@10.2.0>typescript': ^6.0.3
 
-packageExtensionsChecksum: sha256-Y906I5XMEmb5J+HSqGTHALOK4qYSDt7AmylSU0aHbvc=
+packageExtensionsChecksum: sha256-SYsnw4YZKsRHOBMgKc7VdUj4MlNmeS3SCK8dVGPnv+U=
 
 importers:
 
@@ -365,11 +365,11 @@ importers:
         specifier: 'catalog:'
         version: 2.6.2
       '@stryker-mutator/core':
-        specifier: 10.1.1
-        version: 10.1.1(@types/node@26.6.12)
+        specifier: 10.2.0
+        version: 10.2.0(@types/node@26.6.12)
       '@stryker-mutator/vitest-runner':
-        specifier: 10.1.1
-        version: 10.1.1(@stryker-mutator/core@10.1.1(@types/node@26.6.12))(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/browser@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.0))(vitest@5.1.2)
+        specifier: 10.2.0
+        version: 10.2.0(@stryker-mutator/core@10.2.0(@types/node@26.6.12))(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/browser@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.0))(vitest@5.1.2)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -2840,27 +2840,27 @@ packages:
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
-  '@stryker-mutator/api@10.1.1':
-    resolution: {integrity: sha512-3s/ECsrD1Tf1WEB7amBk0HxjN7zgkabKvmqnI2C831rTNszJ6o2HoV9PVxtElDEWxb2+t4iavK5x25G+DTUOUA==}
+  '@stryker-mutator/api@10.2.0':
+    resolution: {integrity: sha512-Yx2Ypy24tOrs2zbsAf0YZ2IzXliZLa9ujZvUSi/66u2SqwZaLz9mwD9vKMm2RaOWESqvz06af/uDPYHpTN694w==}
     engines: {node: '>=22.0.0'}
 
-  '@stryker-mutator/core@10.1.1':
-    resolution: {integrity: sha512-4xJAOCw9utJMLyrTk9gINi434tBxnyuwt8lU/InyoKagKd2/zh/2ui7ncWoD0qZeJrxClYzblg8iUh5ewBAB3Q==}
+  '@stryker-mutator/core@10.2.0':
+    resolution: {integrity: sha512-FvvSY6v7E8fDAJVpKy1AToK/gDP7NHV1hihkNoBhpbg9+mXfx/dgMz7jXo9CUQCk2Kc5cm4CKR4MpXCGJPvMXA==}
     engines: {node: '>=22.0.0'}
     hasBin: true
 
-  '@stryker-mutator/instrumenter@10.1.1':
-    resolution: {integrity: sha512-Vyude2i8LhDciLV1q6J55KtdA7gZpRuMfZcBcmWV6hLHAvWocoPKnCKc5BlZt1mwGWkX3Olc0457I7Ue6F1WEg==}
+  '@stryker-mutator/instrumenter@10.2.0':
+    resolution: {integrity: sha512-GA2efjjrPL+Yh42ZJhP9Zo6vCLI9YHtY8tZEPs+4oBrL+wNu1ZA41gsl63o6FImDaBjUELMbIj7SM9haXPANXw==}
     engines: {node: '>=22.0.0'}
 
-  '@stryker-mutator/util@10.1.1':
-    resolution: {integrity: sha512-Z0zDzsmhoSykE1gT3DvD1knFxySgNMfBlpSSs1j87kWvjEMfeMqfLOk0bqEPRg/rTFIUNSEXLZapxePUhZmfZA==}
+  '@stryker-mutator/util@10.2.0':
+    resolution: {integrity: sha512-qO4brQ7IlXiQSBSh6hF9NRdNJ9jwBI4dX5+QS4Qq5DhXoMcW/2GWcEBMWHlEUzw4lcIR/lr7H4+8XQikymaOsg==}
 
-  '@stryker-mutator/vitest-runner@10.1.1':
-    resolution: {integrity: sha512-w/OmNt1vHD4Yeacy8Rxhl2Ue/9l662iyOW8XxM4rc9huixF6IySHW3cvhTs8JnMvG9tG7vS7ZZ52wUXx7xy1IQ==}
+  '@stryker-mutator/vitest-runner@10.2.0':
+    resolution: {integrity: sha512-SXQjy/nezu9W2bn6DszXuU6JMQYBLHs2w2l5T+JEkWjXyjYnkTPwqmGTuo6iyBNdfMxIEU3L4mLhiRzZpBmGLQ==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
-      '@stryker-mutator/core': 10.1.1
+      '@stryker-mutator/core': 10.2.0
       vitest: 5.1.2
 
   '@sveltejs/acorn-typescript@1.0.13':
@@ -3644,10 +3644,6 @@ packages:
   cookie@2.0.1:
     resolution: {integrity: sha512-yuToqVvRrj6pfDXREyQAAv8SkAEk/8GS3jQRTiUMm66TVtBYmqQeoEjL2Lmq8Rpo6271vH76InTChTitEAm65w==}
     engines: {node: '>=22'}
-
-  cross-spawn@7.0.6:
-    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
-    engines: {node: '>= 8'}
 
   cross-spawn@7.1.2:
     resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
@@ -5037,9 +5033,6 @@ packages:
 
   zimmerframe@1.1.4:
     resolution: {integrity: sha512-B58NGBEoc8Y9MWWCQGl/gq9xBCe4IiKM0a2x7GZdQKOW5Exr8S1W24J6OgM1njK8xCRGvAJIL/MxXHf6SkmQKQ==}
-
-  zod@4.4.3:
-    resolution: {integrity: sha512-ytENFjIJFl2UwYglde2jchW2Hwm4GJFLDiSXWdTrJQBIN9Fcyp7n4DhxJEiWNAJMV1/BqWfW/kkg71UDcHJyTQ==}
 
   zod@4.6.6:
     resolution: {integrity: sha512-4UmzQUF5fxvfcYHlbjBmejU+w+hbDnWFx4aS8kBx7nPBHcO2SqPbpAG8snbdg+Xse4pRefR98hgjFgIMCI/UhA==}
@@ -6580,19 +6573,19 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@stryker-mutator/api@10.1.1':
+  '@stryker-mutator/api@10.2.0':
     dependencies:
       mutation-testing-metrics: 3.8.4
       mutation-testing-report-schema: 3.8.4
       tslib: 2.8.1
       typed-inject: 5.0.0
 
-  '@stryker-mutator/core@10.1.1(@types/node@26.6.12)':
+  '@stryker-mutator/core@10.2.0(@types/node@26.6.12)':
     dependencies:
       '@inquirer/prompts': 8.8.0(@types/node@26.6.12)
-      '@stryker-mutator/api': 10.1.1
-      '@stryker-mutator/instrumenter': 10.1.1
-      '@stryker-mutator/util': 10.1.1
+      '@stryker-mutator/api': 10.2.0
+      '@stryker-mutator/instrumenter': 10.2.0
+      '@stryker-mutator/util': 10.2.0
       ajv: 8.20.0
       chalk: 5.6.2
       commander: 14.0.3
@@ -6600,6 +6593,7 @@ snapshots:
       emoji-regex: 10.6.0
       execa: 9.6.1
       json-rpc-2.0: 1.8.1
+      jsonc-parser: 3.3.1
       lodash.groupby: 4.6.0
       minimatch: 10.2.6
       mutation-server-protocol: 0.4.1
@@ -6619,7 +6613,7 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@stryker-mutator/instrumenter@10.1.1':
+  '@stryker-mutator/instrumenter@10.2.0':
     dependencies:
       '@babel/core': 8.0.10
       '@babel/generator': 8.0.10
@@ -6629,20 +6623,20 @@ snapshots:
       '@babel/preset-react': 8.0.1(@babel/core@8.0.10)
       '@babel/preset-typescript': 8.0.7(@babel/core@8.0.10)
       '@babel/traverse': 8.0.10
-      '@stryker-mutator/api': 10.1.1
-      '@stryker-mutator/util': 10.1.1
+      '@stryker-mutator/api': 10.2.0
+      '@stryker-mutator/util': 10.2.0
       angular-html-parser: 10.11.0
       semver: 7.8.5
       tslib: 2.8.1
       weapon-regex: 2.0.6
 
-  '@stryker-mutator/util@10.1.1': {}
+  '@stryker-mutator/util@10.2.0': {}
 
-  '@stryker-mutator/vitest-runner@10.1.1(@stryker-mutator/core@10.1.1(@types/node@26.6.12))(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/browser@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.0))(vitest@5.1.2)':
+  '@stryker-mutator/vitest-runner@10.2.0(@stryker-mutator/core@10.2.0(@types/node@26.6.12))(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/browser@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.0))(vitest@5.1.2)':
     dependencies:
-      '@stryker-mutator/api': 10.1.1
-      '@stryker-mutator/core': 10.1.1(@types/node@26.6.12)
-      '@stryker-mutator/util': 10.1.1
+      '@stryker-mutator/api': 10.2.0
+      '@stryker-mutator/core': 10.2.0(@types/node@26.6.12)
+      '@stryker-mutator/util': 10.2.0
       semver: 7.8.5
       tslib: 2.8.1
       vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/browser@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.0))
@@ -7435,12 +7429,6 @@ snapshots:
 
   cookie@2.0.1: {}
 
-  cross-spawn@7.0.6:
-    dependencies:
-      path-key: 3.1.1
-      shebang-command: 2.0.0
-      which: 2.0.2
-
   cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
@@ -7659,7 +7647,7 @@ snapshots:
   execa@9.6.1:
     dependencies:
       '@sindresorhus/merge-streams': 4.0.0
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       figures: 6.1.0
       get-stream: 9.0.1
       human-signals: 8.0.1
@@ -8093,7 +8081,7 @@ snapshots:
 
   mutation-server-protocol@0.4.1:
     dependencies:
-      zod: 4.4.3
+      zod: 4.6.6
 
   mutation-testing-elements@3.8.4: {}
 
@@ -8989,7 +8977,5 @@ snapshots:
       '@yuku-toolchain/win32-x64': 0.30.1
 
   zimmerframe@1.1.4: {}
-
-  zod@4.4.3: {}
 
   zod@4.6.6: {}

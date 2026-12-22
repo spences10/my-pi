@@ -18,7 +18,7 @@ present.
 | ----------------------------------------- | --------------------- | ------------------------------------------------------------------------- |
 | `vite@*`                                  | `catalog:`            | Resolve Vite through the workspace's aliased Vite+ core                   |
 | `vitest@*`                                | `catalog:`            | Keep Vitest aligned with the workspace toolchain                          |
-| `@stryker-mutator/core@10.1.1>typescript` | `catalog:typescript6` | Supply the JavaScript compiler API used by Stryker's sandbox preprocessor |
+| `@stryker-mutator/core@10.2.0>typescript` | `catalog:typescript6` | Supply the JavaScript compiler API used by Stryker's sandbox preprocessor |
 
 These are toolchain alignment overrides, not the old set of transitive
 security pins. Earlier versions of this page listed `brace-expansion`,
@@ -26,7 +26,7 @@ security pins. Earlier versions of this page listed `brace-expansion`,
 those selectors are absent from the current configuration. Their old
 advisory ranges are not a current audit.
 
-Stryker 10.1.1 imports TypeScript without declaring it as a
+Stryker 10.2.0 imports TypeScript without declaring it as a
 dependency. A scoped `packageExtensions` entry adds that dependency,
 and the override above resolves it through the existing `typescript6`
 catalog. pnpm does not resolve catalog references directly inside
