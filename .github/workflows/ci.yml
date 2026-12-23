@@ -7,123 +7,152 @@ on:
       - 'apps/web/**'
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
     paths-ignore:
       - 'apps/web/**'
+
+# A main push only tests what that push changed, so it must not be
+# cancelled by the next one.
+concurrency:
+  group:
+    ci-${{ github.event_name == 'pull_request' && github.ref ||
+    github.run_id }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   changes:
     runs-on: ubuntu-latest
     outputs:
-      root: ${{ steps.filter.outputs.root }}
-
+      plan: ${{ steps.select.outputs.plan }}
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-
-      - id: filter
-        env:
-          BASE_SHA:
-            ${{ github.event_name == 'pull_request' &&
-            github.event.pull_request.base.sha || github.event.before
-            }}
-        run: |
-          if [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then
-            echo "root=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          has_web=false
-          has_root=false
-          while IFS= read -r file; do
-            case "$file" in
-              apps/web/*) has_web=true ;;
-              pnpm-lock.yaml) ;;
-              *) has_root=true ;;
-            esac
-          done < <(git diff --name-only "$BASE_SHA" "$GITHUB_SHA")
-
-          if [ "$has_root" = true ] || [ "$has_web" = false ]; then
-            echo "root=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "root=false" >> "$GITHUB_OUTPUT"
-          fi
-
-  ci:
-    needs: changes
-    if: needs.changes.outputs.root == 'true'
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: pnpm/action-setup@v6
-
       - uses: actions/setup-node@v7
         with:
           node-version: '26'
-          cache: 'pnpm'
+          package-manager-cache: false
+      - id: select
+        env:
+          BASE:
+            ${{ github.event.pull_request.base.sha ||
+            github.event.before }}
+          PRE_MERGE:
+            ${{ github.event_name == 'pull_request' &&
+            !github.event.pull_request.draft }}
+        run: node tools/ci-plan.ts
 
-      # apps/web is installed too: the root formatter sorts Tailwind
-      # classes in its Svelte files and must resolve its stylesheet imports.
-      - name: Install dependencies
-        run:
-          pnpm install --frozen-lockfile --filter . --filter
-          "./packages/*" --filter ./apps/web
-
-      - name: Check (lint + format)
-        run: pnpm run check
-
-      - name: Run tests
-        run: pnpm run test
-
-      - name: Build
-        run: pnpm run build
-
-      - name: Run smoke eval suite
-        run: pnpm run eval:suite
-
-      - name: Verify CLI works
-        run: node packages/my-pi/dist/index.js --help
-
-  mutation:
-    name: Mutation (${{ matrix.package }})
+  verify:
+    name: ${{ matrix.task.name }}
     needs: changes
-    if: needs.changes.outputs.root == 'true'
+    if: fromJSON(needs.changes.outputs.plan).verify[0] != null
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - package: pi-coding-preferences
-            source: packages/pi-coding-preferences/src/index.ts
-            minimum: 75
-          - package: pi-harness
-            source: packages/pi-harness/src/enforcement/policy.ts
-            minimum: 78
-          - package: pi-tool-guidance
-            source: packages/pi-tool-guidance/src/index.ts
-            minimum: 79
-
+        task: ${{ fromJSON(needs.changes.outputs.plan).verify }}
     steps:
-      - uses: actions/checkout@v7
-
-      - uses: pnpm/action-setup@v6
-
-      - uses: actions/setup-node@v7
+      - &checkout
+        uses: actions/checkout@v7
+      - &pnpm
+        uses: pnpm/action-setup@v6
+      - &node
+        uses: actions/setup-node@v7
         with:
           node-version: '26'
-          cache: 'pnpm'
+          cache: pnpm
 
+      # The root formatter sorts Tailwind classes in the website's Svelte
+      # files and must resolve its stylesheet imports.
+      - name: Install dependencies
+        env:
+          WEB: ${{ !matrix.task.packages && './apps/web' || '.' }}
+        run:
+          pnpm install --frozen-lockfile --filter . --filter
+          "./packages/*" --filter "$WEB"
+
+      - name: Check docs and formatting
+        if: matrix.task.name == 'docs'
+        run: pnpm run docs:check && pnpm exec vp fmt --check
+
+      - name: Build and check (lint, format, types, boundaries)
+        if: matrix.task.name == 'checks'
+        run: pnpm run check
+
+      - name: Test repository tools and package previews
+        if: matrix.task.name == 'checks'
+        run: |
+          pnpm run test:lint
+          node --test scripts/package-preview/*.test.ts
+
+      - name: Run smoke evals and verify the CLI works
+        if: matrix.task.name == 'checks'
+        run: |
+          pnpm run eval:suite
+          node packages/my-pi/dist/index.js --help
+
+      - name: Build and test packages
+        if: matrix.task.packages
+        env:
+          PACKAGES: ${{ matrix.task.packages }}
+        run: |
+          build=()
+          test=()
+          for package in $PACKAGES; do
+            build+=(--filter "$package...")
+            test+=(--filter "$package")
+          done
+          pnpm "${build[@]}" run build:self
+          pnpm --workspace-concurrency=1 "${test[@]}" --if-present run test:self
+
+  mutation:
+    name: Mutation (${{ matrix.target.package }})
+    needs: changes
+    if: fromJSON(needs.changes.outputs.plan).mutation[0] != null
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(needs.changes.outputs.plan).mutation }}
+    steps:
+      - *checkout
+      - *pnpm
+      - *node
       - name: Install dependencies
         run:
           pnpm install --frozen-lockfile --filter . --filter
           "./packages/*"
-
       - name: Run mutation score gate
         env:
-          MUTATION_TEST_DIR: packages/${{ matrix.package }}
-          MUTATION_MIN_SCORE: ${{ matrix.minimum }}
-        run: >-
-          pnpm run test:mutation stryker.ci.config.ts --mutate ${{
-          matrix.source }}
+          PACKAGE: ${{ matrix.target.package }}
+          SOURCE: ${{ matrix.target.source }}
+          MUTATION_TEST_DIR: packages/${{ matrix.target.package }}
+          MUTATION_MIN_SCORE: ${{ matrix.target.minimum }}
+        run: |
+          pnpm --filter "{packages/$PACKAGE}..." run build:self
+          pnpm exec stryker run stryker.ci.config.ts --mutate "$SOURCE"
+
+  # One stable result, whichever tasks were selected.
+  ci:
+    needs: [changes, verify, mutation]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm all selected tasks passed
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          VERIFY: ${{ needs.verify.result }}
+          MUTATION: ${{ needs.mutation.result }}
+          EXPECTED_VERIFY:
+            ${{ fromJSON(needs.changes.outputs.plan || '{}').verify[0]
+            && 'success' || 'skipped' }}
+          EXPECTED_MUTATION:
+            ${{ fromJSON(needs.changes.outputs.plan ||
+            '{}').mutation[0] && 'success' || 'skipped' }}
+        run: |
+          test "$CHANGES" = success
+          test "$VERIFY" = "$EXPECTED_VERIFY"
+          test "$MUTATION" = "$EXPECTED_MUTATION"
