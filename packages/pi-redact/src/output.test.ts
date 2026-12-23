@@ -412,6 +412,36 @@ describe('incremental direct shell backend', () => {
 		});
 	});
 
+	it.each([[[]], [['synthetic-pass']]])(
+		'masks split url and field credentials like batch text with registered values %j',
+		async (values) => {
+			const input = `origin https://user:synthetic-pass@git.example.invalid/a.git\nauth_token="${token}"\n`;
+			const chunks: string[] = [];
+			const redactor = create_redactor();
+			redactor.register(values);
+
+			const operations = redacting_bash_operations(
+				{
+					async exec(_command, _cwd, options) {
+						for (const character of input)
+							options.onData(Buffer.from(character));
+
+						return { exitCode: 0 };
+					},
+				},
+				redactor.text,
+				() => redactor.known_values,
+			);
+
+			await operations.exec('cmd', '/cwd', {
+				onData: (data) => chunks.push(data.toString()),
+			});
+			expect(chunks.join('')).toBe(
+				'origin https://[REDACTED:Connection String with Password]@git.example.invalid/a.git\nauth_token="[REDACTED:GitHub Token]"\n',
+			);
+		},
+	);
+
 	it('coalesces multiline safe output into one callback per backend chunk', async () => {
 		const chunks: string[] = [];
 		const text = 'ordinary progress\n'.repeat(3000);

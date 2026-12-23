@@ -51,8 +51,9 @@ editor for review and is never submitted automatically.
 /talk setup   Store a Deepgram key and enable Talk
 /talk on      Enable Talk with the stored or environment key
 /talk off     Disable Talk without deleting the stored key
-/talk forget  Disable Talk and delete the stored key
-/talk status  Show state, key source, and the next action
+/talk lang    Show the language, or set it with /talk lang <code>
+/talk forget  Disable Talk and delete the stored key and language
+/talk status  Show state, key source, language, and the next action
 ```
 
 Talk has three user-visible states:
@@ -73,6 +74,13 @@ session history. Talk notifications and errors never include the key.
 
 You can use `DEEPGRAM_API_KEY` or `DEEPGRAM` instead of storing a key.
 An environment key does not enable Talk automatically; run `/talk on`.
+
+## Language
+
+Deepgram transcribes English by default. `/talk lang es` saves another
+language, `/talk lang multi` handles several languages in one
+recording, and `/talk lang default` goes back to English. Set
+`DEEPGRAM_LANGUAGE` to override the saved choice.
 
 ## Runtime behavior
 

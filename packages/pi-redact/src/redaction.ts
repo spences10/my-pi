@@ -122,7 +122,8 @@ const secret_patterns: SecretPattern[] = [
 	{
 		name: 'Connection String with Password',
 		pattern:
-			/(?<![A-Za-z0-9+.-])[a-z][a-z0-9+.-]*:\/\/[^:\s/?#@]*:[^@\s/?#]+@/gi,
+			/(?<![A-Za-z0-9+.-])[a-z][a-z0-9+.-]*:\/\/([^:\s/?#@]*:[^@\s/?#]+)@/dgi,
+		value_group: 1,
 	},
 	{
 		name: 'Generic Secret Phrase',
@@ -650,6 +651,16 @@ function find_secret_field_spans(text: string): RedactionSpan[] {
 	return spans;
 }
 
+/** Labels that say a value looks secret, but not which credential it is. */
+const generic_labels = new Set([
+	'Generic Password Field',
+	'Generic Secret Phrase',
+]);
+
+/**
+ * Overlaps keep the first label, unless it is generic and a later one
+ * names the credential.
+ */
 export function merge_redaction_spans(
 	spans: readonly RedactionSpan[],
 ): RedactionSpan[] {
@@ -664,6 +675,9 @@ export function merge_redaction_spans(
 
 		if (previous && span.start < previous.end) {
 			previous.end = Math.max(previous.end, span.end);
+
+			if (generic_labels.has(previous.label))
+				previous.label = span.label;
 		} else {
 			merged.push({ ...span });
 		}

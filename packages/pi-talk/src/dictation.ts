@@ -61,6 +61,7 @@ export class Dictation {
 	constructor(
 		private readonly ctx: ExtensionContext,
 		private readonly get_api_key: () => string | undefined,
+		private readonly get_language: () => string | undefined,
 	) {}
 
 	get active(): boolean {
@@ -84,7 +85,12 @@ export class Dictation {
 		this.pendingAudio = [];
 		this.finishing = false;
 
-		const socket = new WebSocket(DEEPGRAM_URL, ['token', apiKey]);
+		const url = new URL(DEEPGRAM_URL);
+		const language = this.get_language();
+
+		if (language) url.searchParams.set('language', language);
+
+		const socket = new WebSocket(url, ['token', apiKey]);
 		this.socket = socket;
 		this.meter = start_cursor_meter(this.ctx.ui);
 		this.ctx.ui.setStatus('talk', 'talk: listening');

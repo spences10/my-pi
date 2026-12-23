@@ -37,7 +37,7 @@ export class FakeSocket {
 		this.readyState = 3;
 	});
 
-	constructor() {
+	constructor(readonly url: string | URL) {
 		FakeSocket.instances.push(this);
 	}
 
@@ -88,7 +88,11 @@ export function setup_dictation() {
 	const ctx = make_context({ mode: 'tui', ui });
 
 	return {
-		dictation: new Dictation(ctx, () => 'test-key'),
+		dictation: new Dictation(
+			ctx,
+			() => 'test-key',
+			() => undefined,
+		),
 		editor,
 		ui,
 		ctx,

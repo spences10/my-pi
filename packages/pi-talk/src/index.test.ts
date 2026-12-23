@@ -1,12 +1,15 @@
-import { make_api } from '../../../tools/test-sdk.js';
 import { getAgentDir } from '@earendil-works/pi-coding-agent';
 import { spawn } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
+import { make_api } from '../../../tools/test-sdk.js';
 import { FakeSocket, setup_dictation } from '../test/helpers.js';
-import talk, { write_talk_secrets } from './index.js';
+import talk, {
+	read_talk_secrets,
+	write_talk_secrets,
+} from './index.js';
 
 vi.mock(
 	'@earendil-works/pi-coding-agent',
@@ -42,6 +45,7 @@ function setup_extension(enabled = true) {
 	vi.mocked(getAgentDir).mockReturnValue(dir);
 	vi.stubEnv('DEEPGRAM_API_KEY', 'test-key');
 	vi.stubEnv('DEEPGRAM', '');
+	vi.stubEnv('DEEPGRAM_LANGUAGE', '');
 	write_talk_secrets({ enabled });
 	const on = vi.fn();
 	const registerCommand = vi.fn();
@@ -139,6 +143,75 @@ describe('Talk integration', () => {
 		expect(
 			ui.onTerminalInput.mock.results[0].value,
 		).toHaveBeenCalledOnce();
+		shutdown();
+	});
+
+	it('shows status, including the language, for a bare /talk', async () => {
+		const { command, ui, shutdown } = setup_extension();
+		await command('');
+		expect(ui.notify).toHaveBeenLastCalledWith(
+			expect.stringMatching(
+				/^Talk\nState: ready\n[^]*Language: en \(default\)/,
+			),
+			'info',
+		);
+		shutdown();
+	});
+
+	it('dictates in the saved language, which survives /talk off and on', async () => {
+		vi.useFakeTimers();
+		const { command, start_hold, shutdown } = setup_extension();
+		await command('lang pt-BR');
+		await command('off');
+		await command('on');
+		start_hold();
+		const url = new URL(FakeSocket.instances[0].url);
+		expect(url.searchParams.get('language')).toBe('pt-BR');
+		expect(url.searchParams.get('model')).toBe('nova-3');
+		shutdown();
+	});
+
+	it('leaves the language to Deepgram by default and after a reset', async () => {
+		vi.useFakeTimers();
+		const { command, start_hold, shutdown } = setup_extension();
+		await command('lang es');
+		await command('lang default');
+		start_hold();
+		expect(
+			new URL(FakeSocket.instances[0].url).searchParams.has(
+				'language',
+			),
+		).toBe(false);
+		shutdown();
+	});
+
+	it('says when DEEPGRAM_LANGUAGE overrides the saved language', async () => {
+		vi.useFakeTimers();
+		const { command, start_hold, ui, shutdown } = setup_extension();
+		vi.stubEnv('DEEPGRAM_LANGUAGE', 'fr');
+		await command('lang es');
+		expect(ui.notify).toHaveBeenLastCalledWith(
+			'Saved es, but DEEPGRAM_LANGUAGE is set, so Talk still uses fr.',
+			'warning',
+		);
+		expect(read_talk_secrets().language).toBe('es');
+		start_hold();
+		expect(
+			new URL(FakeSocket.instances[0].url).searchParams.get(
+				'language',
+			),
+		).toBe('fr');
+		shutdown();
+	});
+
+	it('rejects something that is not a language code', async () => {
+		const { command, ui, shutdown } = setup_extension();
+		await command('lang es&model=x');
+		expect(ui.notify).toHaveBeenLastCalledWith(
+			expect.stringContaining('Use a language code'),
+			'warning',
+		);
+		expect(read_talk_secrets().language).toBeUndefined();
 		shutdown();
 	});
 });
