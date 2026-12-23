@@ -18,6 +18,6 @@
 	"exclude": [
 		"src/service-worker",
 		".svelte-kit/output",
-		".svelte-kit/cloudflare"
+		".cloudflare"
 	]
 }

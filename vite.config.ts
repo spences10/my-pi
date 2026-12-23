@@ -12,7 +12,7 @@ export default defineConfig({
 			'.claude/**',
 			'tools/oxlint/anti-slop/**',
 			'apps/web/.svelte-kit/**',
-			'apps/web/worker-configuration.d.ts',
+			'apps/web/.cloudflare/**',
 		],
 		overrides: [
 			{
@@ -86,7 +86,6 @@ export default defineConfig({
 			'.svelte-kit/**',
 			'build/**',
 			'dist/**',
-			'worker-configuration.d.ts',
 			'apps/web/**',
 		],
 		options: {

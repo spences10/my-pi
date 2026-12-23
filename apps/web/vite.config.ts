@@ -22,7 +22,7 @@ export default {
 			'.svelte-kit/**',
 			'build/**',
 			'dist/**',
-			'worker-configuration.d.ts',
+			'.cloudflare/**',
 		],
 		options: {
 			typeAware: false,

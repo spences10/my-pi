@@ -2,7 +2,7 @@
 
 SvelteKit 3 site for discovering my-pi and its packages. It uses the
 Cloudflare adapter and deploys as the `my-pi` Worker configured in
-[`wrangler.jsonc`](./wrangler.jsonc).
+[`cloudflare.config.ts`](./cloudflare.config.ts).
 
 ## Local development
 
@@ -37,17 +37,20 @@ pnpm --dir apps/web preview
 
 ## Deployment
 
-Deployment is manual; `.github/workflows/web.yml` checks and builds
-web changes but does not publish them. Authenticate Wrangler with the
-Cloudflare account that owns the Worker, then build and deploy:
+`.github/workflows/web.yml` checks and builds web changes but does not
+publish them. To validate a deploy without uploading anything:
 
 ```bash
 pnpm --dir apps/web build
-pnpm --dir apps/web exec wrangler deploy
+pnpm --dir apps/web exec cf deploy --prebuilt --dry-run
 ```
 
-Wrangler reads `apps/web/wrangler.jsonc` and uploads the generated
-`.svelte-kit/cloudflare/_worker.js` entrypoint and static assets. The
-configuration enables a `workers.dev` URL and preview URLs. Production
-routes or custom domains are managed in Cloudflare and are not
-declared in this repository.
+To deploy manually, sign in with
+`pnpm --dir apps/web exec cf auth login` using the Cloudflare account
+that owns the Worker, then run the same commands without `--dry-run`.
+
+The build writes the Worker and its static assets to
+`apps/web/.cloudflare/output`. `cloudflare.config.ts` enables a
+`workers.dev` URL and preview URLs. Production routes or custom
+domains are managed in Cloudflare and are not declared in this
+repository.

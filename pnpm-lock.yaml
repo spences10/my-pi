@@ -267,6 +267,9 @@ catalogs:
     bits-ui:
       specifier: ^2.18.1
       version: 2.24.3
+    cf:
+      specifier: ^1.2.0
+      version: 1.2.0
     clsx:
       specifier: ^2.1.1
       version: 2.1.1
@@ -324,9 +327,6 @@ catalogs:
     vitest-browser-svelte:
       specifier: ^3.0.0
       version: 3.1.0
-    wrangler:
-      specifier: ^4.118.0
-      version: 4.176.1
   typescript6:
     typescript:
       specifier: ^6.0.3
@@ -439,6 +439,9 @@ importers:
       bits-ui:
         specifier: 'catalog:'
         version: 2.24.3(@internationalized/date@3.12.4)(@sveltejs/kit@3.5.3(@sveltejs/vite-plugin-svelte@7.3.3(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(typescript@6.0.3)(yaml@2.9.0))(svelte@5.63.0))(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(typescript@6.0.3)(yaml@2.9.0))(svelte@5.63.0)(typescript@6.0.3))(svelte@5.63.0)
+      cf:
+        specifier: 'catalog:'
+        version: 1.2.0(@types/node@26.6.12)
       clsx:
         specifier: 'catalog:'
         version: 2.1.1
@@ -487,9 +490,6 @@ importers:
       vitest-browser-svelte:
         specifier: 'catalog:'
         version: 3.1.0(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/browser@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(typescript@6.0.3)(yaml@2.9.0))(svelte@5.63.0)(vitest@5.1.2)
-      wrangler:
-        specifier: 'catalog:'
-        version: 4.176.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/browser@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(typescript@6.0.3)(yaml@2.9.0))(vitest@5.1.2)
 
   packages/my-pi:
     dependencies:
@@ -3560,6 +3560,11 @@ packages:
 
   caniuse-lite@1.0.30001826:
     resolution: {integrity: sha512-wTB+9tIbLro/BCXwLuNV1meHE4L9dS6dArMDwgYfNBPMYScqClHyGunhkCSDtHhe/69Xl0sHlKgBVZ+fNsYtWA==}
+
+  cf@1.2.0:
+    resolution: {integrity: sha512-9/FlEmSS5seV1udpDOh5kqBEZaHpqfRWFFbIGTB/jVpExG5EkvrMHS8kgzooarF//NBndvDmuZISMM5CFmm3iQ==}
+    engines: {node: '>=22.19.0'}
+    hasBin: true
 
   chai@6.3.0:
     resolution: {integrity: sha512-XWAtwJ6OHO+tj0EKCs0Y2UamnyOxseZWltU4x2U2wh8g4AigdjwvtUjvLP2tqkA/avxHEtzxNaqGq/YGNwckKg==}
@@ -7331,6 +7336,18 @@ snapshots:
       get-intrinsic: 1.3.0
 
   caniuse-lite@1.0.30001826: {}
+
+  cf@1.2.0(@types/node@26.6.12):
+    dependencies:
+      '@cloudflare/build-output-utils': 1.0.5
+      '@cloudflare/config': 1.3.1
+      '@cloudflare/runtime-types': 1.0.7(@types/node@26.6.12)
+      miniflare: 5.20261217.0(@types/node@26.6.12)
+    transitivePeerDependencies:
+      - '@types/node'
+      - bufferutil
+      - kerberos
+      - utf-8-validate
 
   chai@6.3.0: {}
 

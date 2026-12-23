@@ -10,7 +10,7 @@
 	"scripts": {
 		"dev": "vp dev",
 		"build": "vp build",
-		"preview": "wrangler dev -c .svelte-kit/cloudflare/worker/wrangler.json --port 4173",
+		"preview": "vp preview --port 4173",
 		"prepare": "vp exec svelte-kit sync || echo ''",
 		"check": "vp exec svelte-kit sync && vp exec svelte-check --tsconfig ./tsconfig.json --tsgo --fail-on-warnings",
 		"check:watch": "vp exec svelte-kit sync && vp exec svelte-check --tsconfig ./tsconfig.json --watch --tsgo --fail-on-warnings",
@@ -18,8 +18,7 @@
 		"format": "vp fmt \"**/*.svelte\"",
 		"test:unit": "vp test",
 		"test": "pnpm run test:unit -- --run && pnpm run test:e2e",
-		"test:e2e": "vp exec playwright install && vp exec playwright test",
-		"gen": "rm -rf .svelte-kit/cloudflare && wrangler types"
+		"test:e2e": "vp exec playwright install && vp exec playwright test"
 	},
 	"devDependencies": {
 		"@fontsource-variable/victor-mono": "catalog:",
@@ -37,6 +36,7 @@
 		"@typescript/native": "catalog:",
 		"@vitest/browser-playwright": "catalog:",
 		"bits-ui": "catalog:",
+		"cf": "catalog:",
 		"clsx": "catalog:",
 		"phosphor-svelte": "catalog:",
 		"playwright": "catalog:",
@@ -52,8 +52,7 @@
 		"vite": "catalog:",
 		"vite-plus": "catalog:",
 		"vitest": "catalog:",
-		"vitest-browser-svelte": "catalog:",
-		"wrangler": "catalog:"
+		"vitest-browser-svelte": "catalog:"
 	},
 	"packageManager": "pnpm@12.30.1"
 }
