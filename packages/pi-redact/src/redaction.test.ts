@@ -196,9 +196,12 @@ describe('known_value_forms', () => {
 			Buffer.from(value).toString('base64url'),
 		]);
 
+		const hex = Buffer.from(value).toString('hex');
+		expected.add(hex).add(hex.toUpperCase());
+
 		const forms = known_value_forms(['', value, value]);
-		expect(new Set(forms)).toEqual(expected);
-		expect(forms).toHaveLength(expected.size);
+		expect(new Set(forms).size).toBe(forms.length);
+		expect(forms).toEqual(expect.arrayContaining([...expected]));
 		expect(forms.map((form) => form.length)).toEqual(
 			forms
 				.map((form) => form.length)
@@ -255,6 +258,42 @@ describe('explicit exact values', () => {
 			count: 1,
 		});
 		expect_stable(input, [value]);
+	});
+
+	it.each(['', 'a:', 'API='])(
+		'masks a value inside base64 text after "%s"',
+		(before) => {
+			const key = '>>>???' + value;
+			const bytes = Buffer.from(before + key + '\n and more');
+
+			for (const encoding of ['base64', 'base64url'] as const) {
+				const text = expect_stable(bytes.toString(encoding), [key]);
+
+				const [left, right] = text.split('[REDACTED:Known Secret]');
+
+				// At most the characters shared with the text around it stay.
+				expect(left.length).toBeLessThanOrEqual(
+					Math.ceil((before.length * 8) / 6),
+				);
+				expect(right.length).toBeLessThanOrEqual(
+					Math.ceil(('\n and more'.length * 8) / 6) + 3,
+				);
+			}
+		},
+	);
+
+	it('masks hex in either case, but adds no forms for short values', () => {
+		const hex = Buffer.from(value).toString('hex');
+
+		for (const form of [hex, hex.toUpperCase()])
+			expect(expect_stable(`${form}0a`, [value])).toBe(
+				'[REDACTED:Known Secret]0a',
+			);
+		expect(
+			redact_text(Buffer.from('a!').toString('hex'), {
+				known_values: ['a!'],
+			}).count,
+		).toBe(0);
 	});
 
 	it('does not infer secrets from arbitrary encoded output', () => {

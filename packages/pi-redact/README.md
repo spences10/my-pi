@@ -50,7 +50,9 @@ The matcher combines:
 - SSH config metadata such as `HostName`, `User`, `IdentityFile`,
   `ProxyJump` and forwarding directives
 - explicitly registered exact values, including their JSON-escaped,
-  percent-encoded, base64 and base64url forms in textual output
+  percent-encoded, base64 and base64url forms in textual output.
+  Values of eight characters or more are also matched as hex and
+  inside the base64 of a larger text, such as `user:key`
 
 Markers identify the match, for example `[REDACTED:GitHub Token]`.
 Matched credentials are replaced entirely; contextual labels and URL
