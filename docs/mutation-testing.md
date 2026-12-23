@@ -64,10 +64,9 @@ exploratory runs have no score gate.
 
 ## CI score gates
 
-The [CI workflow](../.github/workflows/ci.yml) runs three mutation
-jobs on root pull-request and main-branch changes, using the same
-change filter as the ordinary CI job. Each target must meet its own
-floor:
+The [CI workflow](../.github/workflows/ci.yml) runs a mutation job for
+each target below when its package, a workspace dependency of it, or a
+shared file changes. Each target must meet its own floor:
 
 | Target                              | Measured baseline | Minimum score |
 | ----------------------------------- | ----------------: | ------------: |
@@ -94,9 +93,9 @@ MUTATION_TEST_DIR=packages/pi-harness MUTATION_MIN_SCORE=78 \
   --mutate packages/pi-harness/src/enforcement/policy.ts
 ```
 
-The floors live in the workflow matrix. Review score changes against
-wanted behaviour rather than adding implementation-specific assertions
-solely to satisfy the gate.
+The floors live in [tools/ci-plan.ts](../tools/ci-plan.ts). Review
+score changes against wanted behaviour rather than adding
+implementation-specific assertions solely to satisfy the gate.
 
 ## Audit scope
 

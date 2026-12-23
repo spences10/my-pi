@@ -60,8 +60,8 @@ The [root scripts](../package.json) provide:
 | --------------------------- | ------------------------------------------------------------------------------------ |
 | `pnpm run docs:check`       | Generated README regions and local Markdown links                                    |
 | `pnpm run check`            | Docs checks, package builds, Vite+ checks, import boundaries, and package typechecks |
-| `pnpm run test`             | Lint rule tests, package builds and package test suites                              |
-| `pnpm run test:lint`        | Custom lint rule regression tests                                                    |
+| `pnpm run test`             | Repository tool tests, package builds, preview tests and package test suites         |
+| `pnpm run test:lint`        | Custom lint rule and CI selection tests                                              |
 | `pnpm run check:boundaries` | Cross-package import checks                                                          |
 | `pnpm run eval:suite`       | Smoke eval runner                                                                    |
 | `pnpm run coverage`         | Package builds and coverage-enabled tests                                            |
@@ -73,8 +73,13 @@ not changed rather than rerunning them for each review step. Agent
 command selection is described in the
 [validation skill](../.agents/skills/pi-validation-flow/SKILL.md).
 
-The [CI workflow](../.github/workflows/ci.yml) runs root checks,
-tests, builds, smoke evals, and launcher help. The website has
+The [CI workflow](../.github/workflows/ci.yml) runs root checks with
+builds, smoke evals and launcher help, two test shards, and mutation
+gates in parallel. [tools/ci-plan.ts](../tools/ci-plan.ts) selects
+them from the changed files: pull requests ready for review run every
+test, while drafts and main pushes test changed packages and their
+dependents. Shared or unrecognised files run everything, and
+standalone docs run only docs and formatting checks. The website has
 [its own workflow](../.github/workflows/web.yml) and
 [development instructions](../apps/web/README.md).
 
