@@ -81,6 +81,52 @@ export default function talk(pi: ExtensionAPI): void {
 		);
 	}
 
+	function language_override(): string | undefined {
+		return process.env.DEEPGRAM_LANGUAGE?.trim() || undefined;
+	}
+
+	function current_language(): string | undefined {
+		return language_override() ?? read_talk_secrets().language;
+	}
+
+	function describe_language(): string {
+		const override = language_override();
+
+		if (override) return `${override} (from DEEPGRAM_LANGUAGE)`;
+
+		return read_talk_secrets().language ?? 'en (default)';
+	}
+
+	function set_language(ctx: ExtensionContext, value: string): void {
+		if (!/^[a-z]{2,}(?:-[a-z0-9]+)*$/i.test(value)) {
+			ctx.ui.notify(
+				'Use a language code such as es, pt-BR or multi, or default to reset.',
+				'warning',
+			);
+
+			return;
+		}
+
+		const reset = value.toLowerCase() === 'default';
+		write_talk_secrets({
+			...read_talk_secrets(),
+			language: reset ? undefined : value,
+		});
+		const saved = reset ? 'en (default)' : value;
+		const override = language_override();
+
+		if (override) {
+			ctx.ui.notify(
+				`Saved ${saved}, but DEEPGRAM_LANGUAGE is set, so Talk still uses ${override}.`,
+				'warning',
+			);
+
+			return;
+		}
+
+		ctx.ui.notify(`Talk language is ${saved}.`, 'info');
+	}
+
 	function deactivate(): void {
 		unsubscribe?.();
 		unsubscribe = undefined;
@@ -94,7 +140,7 @@ export default function talk(pi: ExtensionAPI): void {
 	function activate(ctx: ExtensionContext): void {
 		deactivate();
 		context = ctx;
-		dictation = new Dictation(ctx, current_api_key);
+		dictation = new Dictation(ctx, current_api_key, current_language);
 		hold = new HoldSpace({
 			on_start: () => {
 				if (dictation?.active) return false;
@@ -119,10 +165,23 @@ export default function talk(pi: ExtensionAPI): void {
 	});
 
 	pi.registerCommand('talk', {
-		description: 'Set up, enable, disable, or forget Talk',
+		description:
+			'Set up, enable, disable, or forget Talk, or set its language',
 		handler: async (args, ctx) => {
 			if (ctx.mode !== 'tui') return;
 			const action = args.trim().toLowerCase() || 'status';
+			const language = /^lang(?:\s+(\S+))?$/i.exec(args.trim());
+
+			if (language) {
+				if (language[1]) set_language(ctx, language[1]);
+				else
+					ctx.ui.notify(
+						`Talk language: ${describe_language()}\nChange it with /talk lang <code>.`,
+						'info',
+					);
+
+				return;
+			}
 
 			if (action === 'setup') {
 				const proceed = await ctx.ui.confirm(
@@ -140,7 +199,11 @@ export default function talk(pi: ExtensionAPI): void {
 				}
 
 				enabled = true;
-				write_talk_secrets({ enabled, apiKey });
+				write_talk_secrets({
+					...read_talk_secrets(),
+					enabled,
+					apiKey,
+				});
 				activate(ctx);
 				ctx.ui.notify(
 					'Talk is ready. Hold Space to dictate.',
@@ -161,10 +224,7 @@ export default function talk(pi: ExtensionAPI): void {
 				}
 
 				enabled = true;
-				write_talk_secrets({
-					enabled,
-					apiKey: read_talk_secrets().apiKey,
-				});
+				write_talk_secrets({ ...read_talk_secrets(), enabled });
 				activate(ctx);
 				ctx.ui.notify('Talk is on.', 'info');
 
@@ -173,10 +233,7 @@ export default function talk(pi: ExtensionAPI): void {
 
 			if (action === 'off') {
 				enabled = false;
-				write_talk_secrets({
-					enabled,
-					apiKey: read_talk_secrets().apiKey,
-				});
+				write_talk_secrets({ ...read_talk_secrets(), enabled });
 				deactivate();
 				context = ctx;
 				ctx.ui.notify(
@@ -196,7 +253,7 @@ export default function talk(pi: ExtensionAPI): void {
 
 				const confirmed = await ctx.ui.confirm(
 					'Forget Talk key?',
-					'This removes the saved Deepgram API key and turns Talk off.',
+					'This removes the saved Deepgram API key and language, and turns Talk off.',
 				);
 
 				if (!confirmed) return;
@@ -226,7 +283,7 @@ export default function talk(pi: ExtensionAPI): void {
 				}
 
 				ctx.ui.notify(
-					`Talk\nState: ${state}\nKey: ${source ?? 'none'}\nNext: ${next}`,
+					`Talk\nState: ${state}\nKey: ${source ?? 'none'}\nLanguage: ${describe_language()}\nNext: ${next}`,
 					'info',
 				);
 
@@ -234,7 +291,7 @@ export default function talk(pi: ExtensionAPI): void {
 			}
 
 			ctx.ui.notify(
-				'Use /talk setup, /talk on, /talk off, /talk forget, or /talk status.',
+				'Use /talk setup, /talk on, /talk off, /talk lang, /talk forget, or /talk status.',
 				'warning',
 			);
 		},

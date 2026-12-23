@@ -23,19 +23,24 @@ describe('Talk secrets', () => {
 		expect(read_talk_secrets(path)).toEqual({
 			enabled: false,
 			apiKey: undefined,
+			language: undefined,
 		});
 	});
 
-	it('stores the key with private permissions and can forget it', () => {
+	it('stores the key and language with private permissions and can forget it', () => {
 		const path = join(
 			mkdtempSync(join(tmpdir(), 'pi-talk-')),
 			'secrets.json',
 		);
 
-		write_talk_secrets({ enabled: true, apiKey: 'secret' }, path);
+		write_talk_secrets(
+			{ enabled: true, apiKey: 'secret', language: 'es' },
+			path,
+		);
 		expect(read_talk_secrets(path)).toEqual({
 			enabled: true,
 			apiKey: 'secret',
+			language: 'es',
 		});
 		expect(statSync(path).mode & 0o777).toBe(0o600);
 		forget_talk_secrets(path);
@@ -44,7 +49,7 @@ describe('Talk secrets', () => {
 
 	it.each([
 		{
-			stored: { enabled: true, deepgramApiKey: 123 },
+			stored: { enabled: true, deepgramApiKey: 123, language: 5 },
 			expected: { enabled: true, apiKey: undefined },
 		},
 		{
