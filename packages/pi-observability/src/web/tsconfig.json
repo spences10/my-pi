@@ -1,5 +1,6 @@
 {
 	"extends": "../../tsconfig.json",
+	"files": ["../../../../tools/svelte-imports.d.ts"],
 	"compilerOptions": {
 		"module": "ESNext",
 		"moduleResolution": "bundler",
