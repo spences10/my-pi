@@ -198,8 +198,8 @@
 	</div>
 
 	{#each visible_runs as run (run.id)}
-		{@const open = is_open(run)}
-		{@const run_failures = failure_count(run)}
+		{const open = $derived(is_open(run))}
+		{const run_failures = $derived(failure_count(run))}
 		<div
 			animate:flip={{
 				duration: prefersReducedMotion.current ? 0 : 220,
@@ -270,7 +270,9 @@
 								</div>
 								<ul>
 									{#each trace_rows(run, failures_only) as { span, depth } (span.id)}
-										{@const position = bar_position(span, run)}
+										{const position = $derived(
+											bar_position(span, run),
+										)}
 										<li
 											id={row_dom_id(span.id)}
 											{@attach scroll_if_arrival(span.id)}

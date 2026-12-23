@@ -36,9 +36,8 @@
 	</Table.Header>
 	<Table.Body>
 		{#each sessions as session (session.session_id)}
-			{@const active = live.is_active(
-				session.session_id,
-				session.last_ts,
+			{const active = $derived(
+				live.is_active(session.session_id, session.last_ts),
 			)}
 			<Table.Row class="relative">
 				<Table.Cell class="max-w-72">
