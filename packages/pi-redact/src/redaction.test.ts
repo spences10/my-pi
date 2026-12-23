@@ -532,6 +532,43 @@ describe('overlapping exact and contextual detection', () => {
 		]);
 		expect(spans).toEqual(snapshot);
 	});
+
+	it('names the credential when a generic label overlaps a specific one', () => {
+		const generic = 'Generic Password Field';
+
+		expect(
+			merge_redaction_spans([
+				{ start: 0, end: 9, label: generic },
+				{ start: 2, end: 6, label: 'JWT' },
+				{ start: 7, end: 9, label: 'GitHub Token' },
+				{ start: 9, end: 12, label: generic },
+			]),
+		).toEqual([
+			{ start: 0, end: 9, label: 'JWT' },
+			{ start: 9, end: 12, label: generic },
+		]);
+	});
+
+	it('labels a recognised credential the same under any field name', () => {
+		const jwt = `eyJ${'j'.repeat(30)}.${'p'.repeat(24)}.${'s'.repeat(28)}`;
+		const aws = `AKIA${'Q'.repeat(16)}`;
+
+		const input = [
+			JSON.stringify({ token: jwt, description: jwt }),
+			`api_key = "${aws}"`,
+			`password=${'x'.repeat(12)}`,
+		].join('\n');
+
+		expect(redact_text(input)).toEqual({
+			redacted: [
+				'{"token":"[REDACTED:JWT]","description":"[REDACTED:JWT]"}',
+				'api_key = "[REDACTED:AWS Access Key]"',
+				'password=[REDACTED:Generic Password Field]',
+			].join('\n'),
+			count: 4,
+		});
+		expect_stable(input);
+	});
 });
 
 describe('distinctive token formats and credentials', () => {
@@ -676,14 +713,14 @@ describe('distinctive token formats and credentials', () => {
 	});
 
 	it.each(['redis://:', 'postgresql://reader:', 'https://user:'])(
-		'masks credentials including empty users: %s',
+		'masks url credentials but keeps the scheme and host: %s',
 		(prefix) => {
 			const value = ['synthetic', '-url-value!'].join('');
 			const input = `${prefix}${value}@db.example.invalid/app`;
 			const result = redact_text(input);
 			expect(result.count).toBe(1);
 			expect(result.redacted).toBe(
-				'[REDACTED:Connection String with Password]db.example.invalid/app',
+				`${prefix.split('//')[0]}//[REDACTED:Connection String with Password]@db.example.invalid/app`,
 			);
 			expect_stable(input);
 		},
