@@ -19,7 +19,7 @@
 	}
 </script>
 
-<div class="command" class:echo class:copied>
+<div class={['command', { echo, copied }]}>
 	<span aria-hidden="true">$</span>
 	<code>{command}</code>
 	<button

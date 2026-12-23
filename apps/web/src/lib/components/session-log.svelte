@@ -64,7 +64,7 @@
 							<span aria-hidden="true">$</span>
 							{@html turn.command_html}
 							{#if turn.exit_code !== undefined}
-								<i class:failed={turn.exit_code !== 0}>
+								<i class={{ failed: turn.exit_code !== 0 }}>
 									exit {turn.exit_code}
 								</i>
 							{/if}

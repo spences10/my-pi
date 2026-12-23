@@ -49,7 +49,7 @@
 		"build:self": "vp build && vp exec tsc -p tsconfig.build.json && cp src/schema.sql dist/",
 		"check": "pnpm --filter \"$npm_package_name^...\" run build:self && pnpm run check:self && pnpm run check:web",
 		"check:self": "vp exec tsc --noEmit -p tsconfig.json",
-		"check:web": "vp build && vp exec svelte-check --tsconfig src/web/tsconfig.json --tsgo-experimental-api",
+		"check:web": "vp build && vp exec svelte-check --tsconfig src/web/tsconfig.json --tsgo-experimental-api --fail-on-warnings",
 		"test": "pnpm --filter \"$npm_package_name^...\" run build:self && pnpm run test:self",
 		"test:self": "vp test run",
 		"coverage:self": "vp test run --coverage",
