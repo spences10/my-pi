@@ -26,7 +26,7 @@
 		"preview:generate": "pnpm --filter my-pi run build && node scripts/package-preview/generate.ts",
 		"preview:check": "pnpm --filter my-pi run build && node scripts/package-preview/generate.ts --check",
 		"test:preview": "pnpm --filter my-pi run build && node --test scripts/package-preview/*.test.ts",
-		"test:lint": "node --test tools/lint-rules.test.ts",
+		"test:lint": "node --test tools/*.test.ts",
 		"test:mutation": "pnpm --filter \"./packages/*\" run build:self && stryker run",
 		"web:share-card": "node scripts/generate-web-share-card.ts",
 		"changeset": "changeset",
