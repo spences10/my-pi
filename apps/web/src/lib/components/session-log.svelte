@@ -44,7 +44,8 @@
 				{#if turn.role === 'read'}
 					<figure>
 						<figcaption>
-							read <b>
+							read
+							<b>
 								{turn.path}
 							</b>{#if turn.range}:{turn.range}{/if}
 						</figcaption>

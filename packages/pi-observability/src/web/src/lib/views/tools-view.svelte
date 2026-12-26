@@ -69,12 +69,16 @@
 			<StatTile
 				label="Errors"
 				value={percent(errors, calls)}
-				detail={most_errors && most_errors.errors > 0
-					? `Most from ${most_errors.name} (${most_errors.errors})`
-					: 'No failed calls'}
-				tone={errors / Math.max(1, calls) > 0.05
-					? 'destructive'
-					: 'default'}
+				detail={
+					most_errors && most_errors.errors > 0
+						? `Most from ${most_errors.name} (${most_errors.errors})`
+						: 'No failed calls'
+				}
+				tone={
+					errors / Math.max(1, calls) > 0.05
+						? 'destructive'
+						: 'default'
+				}
 			/>
 			<StatTile label="Time in tools" value={duration(total_ms)} />
 		</section>

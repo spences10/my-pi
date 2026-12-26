@@ -37,11 +37,9 @@
 					'color-mix(in oklch, var(--muted-foreground) 45%, transparent)',
 			},
 		]}
-		bandPadding={rows.length > 40
-			? 0.2
-			: rows.length > 15
-				? 0.35
-				: 0.55}
+		bandPadding={
+			rows.length > 40 ? 0.2 : rows.length > 15 ? 0.35 : 0.55
+		}
 		legend
 		props={{
 			bars: { radius: 2, strokeWidth: 0 },

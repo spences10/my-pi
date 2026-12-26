@@ -43,9 +43,9 @@
 					{...props}
 					variant="ghost"
 					size="icon"
-					aria-label={live.paused
-						? 'Resume updates'
-						: 'Pause updates'}
+					aria-label={
+						live.paused ? 'Resume updates' : 'Pause updates'
+					}
 					onclick={() => live.toggle_paused()}
 				>
 					{#if live.paused}<PlayIcon />{:else}<PauseIcon />{/if}

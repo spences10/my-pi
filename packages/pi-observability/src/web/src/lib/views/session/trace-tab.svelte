@@ -149,9 +149,9 @@
 			{runs.length}
 			{runs.length === 1 ? 'prompt' : 'prompts'} ·
 			<span
-				class={failures.length > 0
-					? 'font-medium text-destructive'
-					: ''}
+				class={
+					failures.length > 0 ? 'font-medium text-destructive' : ''
+				}
 			>
 				{failures.length}
 				{failures.length === 1 ? 'failure' : 'failures'}
@@ -269,7 +269,12 @@
 									</div>
 								</div>
 								<ul>
-									{#each trace_rows(run, failures_only) as { span, depth } (span.id)}
+									{#each
+										trace_rows(run, failures_only) as {
+											span,
+											depth,
+										} (span.id)
+									}
 										{const position = $derived(
 											bar_position(span, run),
 										)}
@@ -355,16 +360,21 @@
 													<!-- Duration sits after the bar; before it when the bar
 											ends near the right edge; inside it when the bar fills the
 											row. -->
-													{#if position.left + position.width > 88 && position.left <= 12}
+													{#if
+														position.left + position.width > 88 &&
+														position.left <= 12
+													}
 														<span
 															class="absolute top-1.5 rounded-sm bg-background/80 px-1 text-[11px] leading-4 text-foreground tabular-nums"
 															style:right="calc({100 -
-																position.left -
-																position.width}% + 0.25rem)"
+															position.left -
+															position.width}% + 0.25rem)"
 														>
 															{duration(span.duration_ms)}
 														</span>
-													{:else if position.left + position.width > 88}
+													{:else if
+														position.left + position.width > 88
+													}
 														<span
 															class="absolute top-1.5 text-[11px] leading-4 text-muted-foreground tabular-nums"
 															style:right="calc({100 - position.left}%
@@ -376,7 +386,7 @@
 														<span
 															class="absolute top-1.5 text-[11px] leading-4 text-muted-foreground tabular-nums"
 															style:left="calc({position.left +
-																position.width}% + 0.375rem)"
+															position.width}% + 0.375rem)"
 														>
 															{duration(span.duration_ms)}
 														</span>

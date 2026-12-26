@@ -68,9 +68,9 @@
 		bind:this={ref}
 		class="group peer hidden text-sidebar-foreground md:block"
 		data-state={sidebar.state}
-		data-collapsible={sidebar.state === 'collapsed'
-			? collapsible
-			: ''}
+		data-collapsible={
+			sidebar.state === 'collapsed' ? collapsible : ''
+		}
 		data-variant={variant}
 		data-side={side}
 		data-slot="sidebar"

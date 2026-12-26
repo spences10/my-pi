@@ -86,9 +86,11 @@
 		{#each visible as event (event.event_id)}
 			<Table.Row
 				class="cursor-pointer"
-				data-state={selected_id === event.event_id && sheet_open
-					? 'selected'
-					: undefined}
+				data-state={
+					selected_id === event.event_id && sheet_open
+						? 'selected'
+						: undefined
+				}
 				onclick={() => open_event(event)}
 			>
 				<Table.Cell class="text-muted-foreground tabular-nums">

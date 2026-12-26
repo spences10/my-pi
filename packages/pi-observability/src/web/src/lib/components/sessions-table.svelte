@@ -22,9 +22,9 @@
 	<Table.Header>
 		<Table.Row>
 			<Table.Head>Session</Table.Head>
-			{#if show_model}<Table.Head class="hidden lg:table-cell">
-					Model
-				</Table.Head>{/if}
+			{#if show_model}
+				<Table.Head class="hidden lg:table-cell">Model</Table.Head>
+			{/if}
 			<Table.Head class="text-right">Turns</Table.Head>
 			<Table.Head class="text-right">Tool errors</Table.Head>
 			<Table.Head class="hidden text-right sm:table-cell">
@@ -87,8 +87,8 @@
 				<Table.Cell class="text-right whitespace-nowrap">
 					{#if active}
 						<Badge variant="outline" class="gap-1.5">
-							<span class="size-1.5 rounded-full bg-success"
-							></span>Live
+							<span class="size-1.5 rounded-full bg-success"></span
+							>Live
 						</Badge>
 					{:else}
 						<span class="text-muted-foreground">

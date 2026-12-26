@@ -116,10 +116,11 @@
 				label="Tool errors"
 				value={percent(totals.tool_errors, totals.tool_calls)}
 				detail="{number_crunch(totals.tool_errors)} failed calls"
-				tone={totals.tool_errors / Math.max(1, totals.tool_calls) >
-				0.05
-					? 'destructive'
-					: 'default'}
+				tone={
+					totals.tool_errors / Math.max(1, totals.tool_calls) > 0.05
+						? 'destructive'
+						: 'default'
+				}
 			/>
 			<StatTile
 				label="Tokens"
@@ -131,9 +132,11 @@
 			<StatTile
 				label="Model latency p50"
 				value={duration(totals.provider_p50_ms)}
-				detail={totals.provider_p95_ms == null
-					? 'No timed responses yet'
-					: `p95 ${duration(totals.provider_p95_ms)}`}
+				detail={
+					totals.provider_p95_ms == null
+						? 'No timed responses yet'
+						: `p95 ${duration(totals.provider_p95_ms)}`
+				}
 			/>
 		</section>
 

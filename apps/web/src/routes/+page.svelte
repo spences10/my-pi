@@ -144,15 +144,15 @@
 						class="inline-flex items-center gap-[0.45rem] text-[0.8rem] font-bold text-cyan hover:text-magenta"
 						href="https://github.com/spences10/my-pi"
 					>
-						<GithubLogoIcon class="w-4" aria-hidden="true" /> View source
-						on GitHub
+						<GithubLogoIcon class="w-4" aria-hidden="true" /> View
+						source on GitHub
 					</a>
 					<a
 						class="inline-flex items-center gap-[0.45rem] text-[0.8rem] font-bold text-cyan hover:text-magenta"
 						href="https://www.npmjs.com/package/my-pi"
 					>
-						<PackageIcon class="w-4" aria-hidden="true" /> View my-pi on
-						npm
+						<PackageIcon class="w-4" aria-hidden="true" /> View my-pi
+						on npm
 					</a>
 				</nav>
 			</div>
@@ -172,7 +172,8 @@
 								]}
 								onclick={() =>
 									(selected_layer =
-										selected_layer === layer ? undefined : layer)}
+										selected_layer === layer ? undefined : layer)
+								}
 							>
 								<strong class="font-[720] text-(--band)">
 									{layer}
@@ -206,7 +207,8 @@
 					<i
 						class="mr-[0.4rem] inline-block size-2 bg-green"
 						aria-hidden="true"
-					></i> context, recall, and telemetry stay local
+					></i>
+					context, recall, and telemetry stay local
 				</p>
 				<p class="mt-[0.4rem] text-[0.72rem] text-pretty text-muted">
 					{#if data.version}my-pi {data.version} /{/if}
@@ -482,8 +484,8 @@
 					class="inline-flex items-center gap-[0.45rem] text-[0.8rem] font-bold text-cyan hover:text-magenta"
 					href="https://github.com/spences10/my-pi"
 				>
-					<GithubLogoIcon class="w-4" aria-hidden="true" /> Open the GitHub
-					repository
+					<GithubLogoIcon class="w-4" aria-hidden="true" /> Open the
+					GitHub repository
 				</a>
 			</div>
 		</section>
@@ -494,8 +496,8 @@
 	class="page-footer mx-auto flex w-[calc(100%-2.5rem)] max-w-6xl items-center justify-between gap-8 border-t border-rule pt-6 pb-10 font-mono text-[0.7rem] text-comment narrow:w-[calc(100%-2rem)] narrow:flex-col narrow:items-start"
 >
 	<p class="text-pretty">
-		<span class="text-foreground">my-pi</span> / curated Pi coding-agent
-		distribution
+		<span class="text-foreground">my-pi</span> / curated Pi
+		coding-agent distribution
 	</p>
 	<nav
 		class="flex flex-wrap gap-x-[1.4rem] gap-y-2"

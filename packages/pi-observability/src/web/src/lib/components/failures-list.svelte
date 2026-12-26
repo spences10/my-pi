@@ -23,7 +23,9 @@
 </script>
 
 <ul class="divide-y">
-	{#each failures as failure (`${failure.session_id}:${failure.ts}:${failure.span_id}`)}
+	{#each
+		failures as failure (`${failure.session_id}:${failure.ts}:${failure.span_id}`)
+	}
 		<li class="relative grid gap-1 px-4 py-3 hover:bg-muted/50">
 			<div
 				class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm"
@@ -49,12 +51,13 @@
 					</Badge>
 				{/if}
 				<span class="text-xs text-muted-foreground">
-					{session_title(failure)} · {repo_name({
+					{session_title(failure)} ·
+					{repo_name({
 						cwd: failure.cwd ?? '',
 					})}
-					{#if failure.duration_ms != null}· {duration(
-							failure.duration_ms,
-						)}{/if}
+					{#if failure.duration_ms != null}
+						· {duration(failure.duration_ms)}
+					{/if}
 				</span>
 				<span class="ml-auto text-xs text-muted-foreground">
 					{relative_time(failure.ts, live.now)}
@@ -66,7 +69,8 @@
 					failure.error_text
 						? 'text-destructive'
 						: 'text-muted-foreground',
-				]}>{first_lines(failure.error_text)}</pre>
+				]}
+				>{first_lines(failure.error_text)}</pre>
 		</li>
 	{:else}
 		<li class="px-4 py-8 text-center text-sm text-muted-foreground">

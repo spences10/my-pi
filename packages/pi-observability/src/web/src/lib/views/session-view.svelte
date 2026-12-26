@@ -162,7 +162,8 @@
 							{/if}
 						</strong>
 						<span class="text-xs">
-							· estimated · as of <time datetime={context_usage.ts}>
+							· estimated · as of
+							<time datetime={context_usage.ts}>
 								{date_time(context_usage.ts)}
 							</time>
 							{#if context_usage.model}· {context_usage.model}{/if}
@@ -217,9 +218,11 @@
 			<StatTile
 				label="Tool calls"
 				value={String(metrics.tool_calls)}
-				detail={metrics.tool_failures > 0
-					? `${metrics.tool_failures} failed`
-					: 'None failed'}
+				detail={
+					metrics.tool_failures > 0
+						? `${metrics.tool_failures} failed`
+						: 'None failed'
+				}
 				tone={metrics.tool_failures > 0 ? 'destructive' : 'default'}
 			/>
 			<StatTile
@@ -256,17 +259,20 @@
 					<Tabs.List>
 						<Tabs.Trigger value="trace">Trace</Tabs.Trigger>
 						<Tabs.Trigger value="turns">
-							Turns <span class="text-muted-foreground">
+							Turns
+							<span class="text-muted-foreground">
 								{turns.length}
 							</span>
 						</Tabs.Trigger>
 						<Tabs.Trigger value="tools">
-							Tools <span class="text-muted-foreground">
+							Tools
+							<span class="text-muted-foreground">
 								{tools.length}
 							</span>
 						</Tabs.Trigger>
 						<Tabs.Trigger value="events">
-							Events <span class="text-muted-foreground">
+							Events
+							<span class="text-muted-foreground">
 								{events.length}
 							</span>
 						</Tabs.Trigger>
@@ -274,7 +280,8 @@
 					</Tabs.List>
 					{#if partial}
 						<span class="ml-auto text-xs text-muted-foreground">
-							Showing the latest {events.length} of {session?.event_count}
+							Showing the latest {events.length} of
+							{session?.event_count}
 							events
 						</span>
 					{/if}

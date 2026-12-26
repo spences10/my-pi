@@ -126,7 +126,8 @@
 											<span
 												class="truncate text-xs text-muted-foreground"
 											>
-												{repo_name(session)} · {active
+												{repo_name(session)} ·
+												{active
 													? 'live'
 													: relative_time(session.last_ts, live.now)}
 											</span>

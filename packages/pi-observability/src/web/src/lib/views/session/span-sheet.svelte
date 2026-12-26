@@ -200,7 +200,8 @@
 								/>
 							</div>
 							<pre
-								class="max-h-112 overflow-auto rounded-lg border border-destructive/30 bg-destructive/5 p-3 font-mono text-xs leading-relaxed wrap-break-word whitespace-pre-wrap">{span.error_text}</pre>
+								class="max-h-112 overflow-auto rounded-lg border border-destructive/30 bg-destructive/5 p-3 font-mono text-xs leading-relaxed wrap-break-word whitespace-pre-wrap"
+								>{span.error_text}</pre>
 						</section>
 					{:else if span.error}
 						<p class="text-sm text-muted-foreground">

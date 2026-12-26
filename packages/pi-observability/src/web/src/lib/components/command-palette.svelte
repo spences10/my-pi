@@ -224,8 +224,8 @@
 						<div class="flex min-w-0 flex-1 flex-col">
 							<span class="truncate">{session_title(session)}</span>
 							<span class="truncate text-xs text-muted-foreground">
-								{repo_name(session)} · {session.model ??
-									'unknown model'}
+								{repo_name(session)} ·
+								{session.model ?? 'unknown model'}
 							</span>
 						</div>
 						<span class="shrink-0 text-xs text-muted-foreground">
@@ -240,7 +240,9 @@
 
 		{#if failure_matches.length > 0}
 			<Command.Group heading="Recent failures">
-				{#each failure_matches as failure (`${failure.session_id}:${failure.ts}:${failure.span_id}`)}
+				{#each
+					failure_matches as failure (`${failure.session_id}:${failure.ts}:${failure.span_id}`)
+				}
 					<Command.Item
 						value={`failure:${failure.session_id}:${failure.ts}`}
 						onSelect={() =>
@@ -250,7 +252,8 @@
 									'trace',
 									failure.span_id,
 								),
-							)}
+							)
+						}
 					>
 						<CircleAlertIcon class="text-destructive" />
 						<div class="flex min-w-0 flex-1 flex-col">
@@ -258,7 +261,9 @@
 								{failure.kind === 'tool'
 									? tool_label(failure.name)
 									: failure.name}
-								{#if failure.exit_code != null}· exit {failure.exit_code}{/if}
+								{#if failure.exit_code != null}
+									· exit {failure.exit_code}
+								{/if}
 							</span>
 							<span class="truncate text-xs text-muted-foreground">
 								{failure.error_text?.trim().split('\n')[0] ??
@@ -302,7 +307,19 @@
 			</Command.Group>
 		{/if}
 
-		{#if !needle || matches('theme', 'range', 'pause', 'resume', 'live', 'copy', 'days', 'hours')}
+		{#if
+			!needle ||
+			matches(
+				'theme',
+				'range',
+				'pause',
+				'resume',
+				'live',
+				'copy',
+				'days',
+				'hours',
+			)
+		}
 			<Command.Separator />
 			<Command.Group heading="Actions">
 				{#if current_session}
@@ -313,7 +330,8 @@
 								void navigator.clipboard
 									.writeText(current_session)
 									.catch(() => {});
-							})}
+							})
+						}
 					>
 						<CopyIcon /> Copy session id
 					</Command.Item>
@@ -322,10 +340,17 @@
 					value="toggle-live"
 					onSelect={() => run(() => live.toggle_paused())}
 				>
-					{#if live.paused}<PlayIcon /> Resume live updates{:else}<PauseIcon
-						/> Pause live updates{/if}
+					{#if live.paused}
+						<PlayIcon /> Resume live updates
+					{:else}
+						<PauseIcon /> Pause live updates
+					{/if}
 				</Command.Item>
-				{#each themes.filter((item) => item.mode !== theme.mode) as item (item.mode)}
+				{#each
+					themes.filter(
+						(item) => item.mode !== theme.mode,
+					) as item (item.mode)
+				}
 					<Command.Item
 						value={`theme:${item.mode}`}
 						onSelect={() => run(() => theme.set(item.mode))}
@@ -334,7 +359,11 @@
 						{item.label}
 					</Command.Item>
 				{/each}
-				{#each RANGES.filter((option) => option.key !== range.key) as option (option.key)}
+				{#each
+					RANGES.filter(
+						(option) => option.key !== range.key,
+					) as option (option.key)
+				}
 					<Command.Item
 						value={`range:${option.key}`}
 						onSelect={() => run(() => range.set(option.key))}

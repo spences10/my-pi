@@ -67,8 +67,8 @@
 				<Empty.Description>
 					This page needs the access token in the link that Pi prints.
 					Run
-					<code class="font-mono">/observability url</code> in a Pi session
-					to get it again.
+					<code class="font-mono">/observability url</code> in a Pi
+					session to get it again.
 				</Empty.Description>
 			</Empty.Header>
 		</Empty.Root>
