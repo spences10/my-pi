@@ -197,7 +197,7 @@ catalogs:
       version: 1.12.0
     '@fontsource-variable/martian-mono':
       specifier: ^6.0.0
-      version: 6.0.1
+      version: 6.0.2
     '@fontsource-variable/mona-sans':
       specifier: ^6.0.0
       version: 6.0.1
@@ -842,7 +842,7 @@ importers:
         version: 1.12.0
       '@fontsource-variable/martian-mono':
         specifier: 'catalog:'
-        version: 6.0.1
+        version: 6.0.2
       '@fontsource-variable/mona-sans':
         specifier: 'catalog:'
         version: 6.0.1
@@ -1924,8 +1924,8 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@fontsource-variable/martian-mono@6.0.1':
-    resolution: {integrity: sha512-ddggG0CK2/wTC8nTcGP2Q6jc2/D7WLOgcidx03Hq3hD8M9umJYE97JVSo/2WZTX1Q7hMy2/MTADQZ0tz7yuIfg==}
+  '@fontsource-variable/martian-mono@6.0.2':
+    resolution: {integrity: sha512-ch5HpZ3BIAAxg6IOJYUD5di6KfloA15HppLGjx0HaQLbPZ8TF21yaIxvWXdwuRzhKA/s/XO2sTY4jdFRxDFPZQ==}
 
   '@fontsource-variable/mona-sans@6.0.1':
     resolution: {integrity: sha512-hYYj+Dg5VX/gN7OEiTF6c8zpXCpZwbE3GyNQmvFQLCklv4TkeqW7G29jyZ1vS9cE8f39Ff1Wt5U4RhCCerQkug==}
@@ -5880,7 +5880,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@fontsource-variable/martian-mono@6.0.1': {}
+  '@fontsource-variable/martian-mono@6.0.2': {}
 
   '@fontsource-variable/mona-sans@6.0.1': {}
 
